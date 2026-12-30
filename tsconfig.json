@@ -1,0 +1,16 @@
+{
+  "extends": "$app/tsconfig",
+  "compilerOptions": {
+    "strict": true,
+    "moduleResolution": "bundler",
+    "allowJs": false,
+    "checkJs": false,
+    "noUncheckedIndexedAccess": false,
+    "paths": {
+      "$lib": ["./src/lib"],
+      "$lib/*": ["./src/lib/*"],
+      "$env/*": ["./.svelte-kit/types/*"]
+    }
+  },
+  "include": ["src", "prisma/seed.ts"]
+}

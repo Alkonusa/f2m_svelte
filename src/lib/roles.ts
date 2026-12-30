@@ -1,0 +1,151 @@
+export type Role =
+  | 'ADMIN'
+  | 'DIREKSI'
+  | 'PIC_PROYEK'
+  | 'PM_PROYEK'
+  | 'PURCHASING'
+  | 'KEUANGAN';
+
+export const ROLE_LABELS: Record<Role, string> = {
+  ADMIN: 'Administrator',
+  DIREKSI: 'Direksi',
+  PIC_PROYEK: 'PIC Proyek',
+  PM_PROYEK: 'PM Proyek',
+  PURCHASING: 'Purchasing',
+  KEUANGAN: 'Keuangan',
+};
+
+/**
+ * Role yang boleh membuka halaman Finance lintas proyek (`/finance/po`).
+ * Dipakai bersama oleh navigasi, halaman, dan penegakan API.
+ */
+export const FINANCE_PO_ROLES: Role[] = ['ADMIN', 'DIREKSI', 'KEUANGAN', 'PURCHASING'];
+
+/**
+ * Role yang boleh membuka halaman Finance → Semua Tagihan.
+ * PIC Proyek hanya melihat tagihan proyek tempat ia menjadi anggota.
+ */
+export const FINANCE_BILLING_ROLES: Role[] = ['ADMIN', 'DIREKSI', 'KEUANGAN', 'PIC_PROYEK'];
+
+export const FINANCE_PO_STATUS_LABELS: Record<string, string> = {
+  FORECAST: 'Forecast',
+  LUNAS: 'Lunas',
+  OVERDUE: 'Overdue',
+  JATUH_TEMPO: 'Jatuh Tempo',
+  SEBAGIAN: 'Dibayar Sebagian',
+  BELUM_DIBAYAR: 'Belum Dibayar',
+};
+
+/** Label status tampilan termin fleksibel PO (termasuk turunan OVERDUE). */
+export const PO_PAYMENT_TERM_STATUS_LABELS: Record<string, string> = {
+  BELUM_BAYAR: 'Belum Bayar',
+  GIRO_BEREDAR: 'Giro Beredar',
+  LUNAS: 'Lunas',
+  OVERDUE: 'Overdue',
+};
+
+export const PO_PAYMENT_METHOD_LABELS: Record<string, string> = {
+  TRANSFER: 'Transfer',
+  GIRO: 'Giro',
+  CASH: 'Tunai',
+};
+
+export const FINANCE_PO_VIEW_LABELS: Record<string, string> = {
+  po: 'Per PO',
+  termin: 'Per Termin',
+};
+
+/** Label status tampilan tagihan kontrak (termasuk turunan OVERDUE). */
+export const FINANCE_BILLING_STATUS_LABELS: Record<string, string> = {
+  DRAFT: 'Draft',
+  DIAJUKAN: 'Diajukan',
+  OVERDUE: 'Overdue',
+  LUNAS: 'Lunas',
+  SEMUA: 'Semua Status',
+};
+
+export const ROLE_DESCRIPTIONS: Record<Role, string> = {
+  ADMIN: 'Akses penuh seluruh proyek dan konfigurasi sistem.',
+  DIREKSI: 'Akses baca (read-only) seluruh proyek dan laporan.',
+  PIC_PROYEK: 'Mengubah tanggal MOS pada proyek yang ditugaskan (sementara setara PM Proyek).',
+  PM_PROYEK: 'Mengubah tanggal MOS pada proyek yang ditugaskan (sementara setara PIC Proyek).',
+  PURCHASING: 'Mengelola pengadaan, termin pembayaran PO, dan nilai anggaran.',
+  KEUANGAN: 'Mengelola progres rencana, verifikasi bayar, dan tutup periode.',
+};
+
+/** Warna badge per role (kelas Tailwind statis agar tidak dipurge). */
+export const ROLE_BADGE_CLASS: Record<Role, string> = {
+  ADMIN: 'bg-indigo-50 text-indigo-700 ring-indigo-200',
+  DIREKSI: 'bg-amber-50 text-amber-700 ring-amber-200',
+  PIC_PROYEK: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
+  PM_PROYEK: 'bg-teal-50 text-teal-700 ring-teal-200',
+  PURCHASING: 'bg-sky-50 text-sky-700 ring-sky-200',
+  KEUANGAN: 'bg-violet-50 text-violet-700 ring-violet-200',
+};
+
+export function roleLabel(role: string): string {
+  return ROLE_LABELS[role as Role] ?? role;
+}
+
+export function canManageProject(role: string): boolean {
+  return role === 'ADMIN';
+}
+
+export function canEditMos(role: string): boolean {
+  return role === 'ADMIN' || role === 'PIC_PROYEK' || role === 'PM_PROYEK';
+}
+
+export function canManageProcurement(role: string): boolean {
+  return role === 'ADMIN' || role === 'PURCHASING';
+}
+
+export function canManageFinance(role: string): boolean {
+  return role === 'ADMIN' || role === 'KEUANGAN';
+}
+
+export function isReadOnlyRole(role: string): boolean {
+  return role === 'DIREKSI';
+}
+
+export const PROJECT_STATUS_LABELS: Record<string, string> = {
+  PERENCANAAN: 'Perencanaan',
+  AKTIF: 'Aktif',
+  DITUNDA: 'Ditunda',
+  SELESAI: 'Selesai',
+  ARSIP: 'Arsip',
+};
+
+export const PROJECT_STATUS_CLASS: Record<string, string> = {
+  PERENCANAAN: 'bg-slate-100 text-slate-700 ring-slate-200',
+  AKTIF: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
+  DITUNDA: 'bg-amber-50 text-amber-700 ring-amber-200',
+  SELESAI: 'bg-sky-50 text-sky-700 ring-sky-200',
+  ARSIP: 'bg-slate-200 text-slate-600 ring-slate-300',
+};
+
+export const ACTION_LABELS: Record<string, string> = {
+  CREATE: 'Tambah',
+  UPDATE: 'Ubah',
+  DELETE: 'Hapus',
+};
+
+export const ACTION_CLASS: Record<string, string> = {
+  CREATE: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
+  UPDATE: 'bg-sky-50 text-sky-700 ring-sky-200',
+  DELETE: 'bg-rose-50 text-rose-700 ring-rose-200',
+};
+
+export const ENTITY_LABELS: Record<string, string> = {
+  Project: 'Proyek',
+  Division: 'Divisi',
+  Contract: 'Kontrak',
+  MaterialBudgetItem: 'Item Anggaran',
+  PurchaseOrderItem: 'Item PO',
+  PoPaymentTerm: 'Termin Pembayaran PO',
+  MonthlyProgressPlan: 'Progres Rencana',
+  CashOutSchedule: 'Jadwal Bayar',
+  PeriodSnapshot: 'Snapshot Periode',
+  PeriodReopen: 'Buka Kembali Periode',
+  ProjectMember: 'Anggota Proyek',
+  User: 'Pengguna',
+};
