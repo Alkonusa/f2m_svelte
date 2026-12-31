@@ -6,22 +6,22 @@
   import { roleLabel, ROLE_BADGE_CLASS, type Role } from '$lib/roles';
   import { formatCurrency, periodLabel } from '$lib/format';
   import type { AuthUser } from '$lib/server/auth/authenticate';
-  import LightbulbIcon from '@lucide/svelte/icons/lightbulb';
-  import DownloadIcon from '@lucide/svelte/icons/download';
-  import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left';
-  import TriangleAlertIcon from '@lucide/svelte/icons/triangle-alert';
+  import { Lightbulb as LightbulbIcon } from '@lucide/svelte';
+  import { Download as DownloadIcon } from '@lucide/svelte';
+  import { ArrowLeft as ArrowLeftIcon } from '@lucide/svelte';
+  import { TriangleAlert as TriangleAlertIcon } from '@lucide/svelte';
 
   let { data, children } = $props();
-  const project = data.project as Record<string, any>;
-  const user = data.user as AuthUser;
-  const userRole = data.userRole as string;
-  const effectiveRole = project.projectRole ?? user.role;
-  const canManageProject = effectiveRole === 'ADMIN';
-  const canManageProcurement = ['ADMIN', 'PURCHASING'].includes(effectiveRole);
-  const canManageFinance = ['ADMIN', 'KEUANGAN'].includes(effectiveRole);
-  const canEditMos = ['ADMIN', 'PIC_PROYEK', 'PM_PROYEK'].includes(effectiveRole);
-  const canManageBilling = ['ADMIN', 'KEUANGAN'].includes(effectiveRole);
-  const isDireksi = user.role === 'DIREKSI';
+  const project = $derived(data.project as Record<string, any>);
+  const user = $derived(data.user as AuthUser);
+  const userRole = $derived(data.userRole as string);
+  const effectiveRole = $derived(project.projectRole ?? user.role);
+  const canManageProject = $derived(effectiveRole === 'ADMIN');
+  const canManageProcurement = $derived(['ADMIN', 'PURCHASING'].includes(effectiveRole));
+  const canManageFinance = $derived(['ADMIN', 'KEUANGAN'].includes(effectiveRole));
+  const canEditMos = $derived(['ADMIN', 'PIC_PROYEK', 'PM_PROYEK'].includes(effectiveRole));
+  const canManageBilling = $derived(['ADMIN', 'KEUANGAN'].includes(effectiveRole));
+  const isDireksi = $derived(user.role === 'DIREKSI');
   async function exportExcel() {
     try {
       const res = await fetch(`/api/projects/${project.id}/export`, { credentials: 'include' });
@@ -36,9 +36,9 @@
   }
 
   const isClosed = (arr: string[]) => (Array.isArray(arr) && arr.length > 0);
-  const closedPeriods = (project.closedPeriods ?? []) as Array<{periodYear: number; periodMonth: number}>;
-  const hasDeficit = project.hasDeficitAlert === true;
-  const isBalanced = project.isBalancedCq === true;
+  const closedPeriods = $derived((project.closedPeriods ?? []) as Array<{periodYear: number; periodMonth: number}>);
+  const hasDeficit = $derived(project.hasDeficitAlert === true);
+  const isBalanced = $derived(project.isBalancedCq === true);
 
   const tabConfig = [
     { id: 'master', label: 'Master Kontrak & Lead-Time', caption: 'Kontrak, lead-time, anggota', step: 1, allowed: () => true },
@@ -48,7 +48,7 @@
     { id: 'billing', label: 'Penagihan & Cash In', caption: 'Matriks tagihan, unbilled, outstanding', step: 5, allowed: () => canManageBilling || isDireksi },
   ] as const;
 
-  const seg = page.url.pathname.split('/').filter(Boolean).pop() ?? 'master';
+  const seg = $derived(page.url.pathname.split('/').filter(Boolean).pop() ?? 'master');
   const activeTab = $derived(['master','procurement','cashflow','closing','billing'].includes(seg) ? seg : 'master');
   const base = `/projects/${page.params.id}`;
 

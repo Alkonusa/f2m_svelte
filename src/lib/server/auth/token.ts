@@ -3,7 +3,7 @@ import { AUTH_SECRET, AUTH_SESSION_TTL_HOURS } from '$app/env/private';
 
 export const SESSION_COOKIE = 'f2m_session';
 
-export interface SessionPayload { sub: string; role: string; iat: number; exp: number; }
+export interface SessionPayload { sub: string; role: string; iat: number; exp: number; tv?: number; }
 
 function getSecret(): string {
   const secret = AUTH_SECRET ?? '';
@@ -21,10 +21,10 @@ function sign(data: string): string {
   return createHmac('sha256', getSecret()).update(data).digest('base64url');
 }
 
-export function signSessionToken(user: { id: string; role: string }, options?: { ttlSeconds?: number }): { token: string; expiresAt: Date } {
+export function signSessionToken(user: { id: string; role: string; tokenVersion?: number }, options?: { ttlSeconds?: number }): { token: string; expiresAt: Date } {
   const now = Math.floor(Date.now() / 1000);
   const ttl = options?.ttlSeconds ?? resolveSessionTtlSeconds();
-  const payload: SessionPayload = { sub: user.id, role: user.role, iat: now, exp: now + ttl };
+  const payload: SessionPayload = { sub: user.id, role: user.role, iat: now, exp: now + ttl, tv: user.tokenVersion ?? 0 };
   const body = Buffer.from(JSON.stringify(payload)).toString('base64url');
   return { token: `${body}.${sign(body)}`, expiresAt: new Date((now + ttl) * 1000) };
 }

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { Select as SelectPrimitive } from "bits-ui";
-	import CheckIcon from "@lucide/svelte/icons/check";
+	import { Check as CheckIcon } from '@lucide/svelte';
 	import { cn } from "$lib/cn";
 
 	let {

@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import LightbulbIcon from '@lucide/svelte/icons/lightbulb';
+  import { Lightbulb as LightbulbIcon } from '@lucide/svelte';
   let { title, description, steps = [], tone = 'neutral', action }: {
     title: string; description?: string; steps?: string[]; tone?: 'neutral' | 'brand'; action?: Snippet;
   } = $props();

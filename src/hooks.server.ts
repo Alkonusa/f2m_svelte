@@ -17,9 +17,10 @@ export const handle: Handle = async ({ event, resolve }) => {
     if (payload) {
       const row = await db.user.findUnique({
         where: { id: payload.sub },
-        select: { id: true, username: true, email: true, name: true, role: true, isActive: true },
+        select: { id: true, username: true, email: true, name: true, role: true, isActive: true, tokenVersion: true },
       });
-      if (row?.isActive) user = { id: row.id, username: row.username, email: row.email, name: row.name, role: row.role };
+      const tokenVersionValid = (payload.tv ?? 0) === (row?.tokenVersion ?? 0);
+      if (row?.isActive && tokenVersionValid) user = { id: row.id, username: row.username, email: row.email, name: row.name, role: row.role };
     }
   }
   event.locals.user = user;

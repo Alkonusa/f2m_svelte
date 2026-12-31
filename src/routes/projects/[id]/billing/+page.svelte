@@ -17,35 +17,36 @@
   import { FINANCE_BILLING_STATUS_LABELS } from '$lib/roles'
 
   let { data } = $props()
-  const project = data.project as Record<string, any>
-  const billings = data.billings as Array<Record<string, any>>
-  const effectiveRole = ((data as any).effectiveRole ?? (project as any).projectRole ?? (data as any).userRole) as string
-  const canManage = ['ADMIN', 'KEUANGAN'].includes(effectiveRole)
-  const cashFlow = data.cashFlow as Record<string, any> | null
-  const months = cashFlow?.months ?? []
-  const contracts = cashFlow?.contracts ?? []
+  const project = $derived(data.project as Record<string, any>)
+  const billings = $derived(data.billings as Array<Record<string, any>>)
+  const effectiveRole = $derived(((data as any).effectiveRole ?? (project as any).projectRole ?? (data as any).userRole) as string)
+  const canManage = $derived(['ADMIN', 'KEUANGAN'].includes(effectiveRole))
+  const cashFlow = $derived(data.cashFlow as Record<string, any> | null)
+  const months = $derived(cashFlow?.months ?? [])
+  const contracts = $derived(cashFlow?.contracts ?? [])
+  const billingOptions = $derived((data as any).billingOptions as Record<string, any> | null)
 
-  const totalRealized = contracts.reduce((a: number, c: any) => a + (c.months ?? []).reduce((x: number, m: any) => x + Number(m.realizedCashIn ?? 0), 0), 0)
-  const submittedList = billings.filter((b) => b.status !== 'DRAFT')
-  const totalSubmitted = submittedList.reduce((a, b) => a + Number(b.amountNetto ?? 0), 0)
-  const totalPaid = billings.filter((b) => b.status === 'LUNAS').reduce((a, b) => a + Number(b.amountNetto ?? 0), 0)
-  const unbilled = Math.max(totalRealized - totalSubmitted, 0)
-  const billingRate = totalRealized > 0 ? (totalSubmitted / totalRealized) * 100 : 0
-  const collectionRate = totalSubmitted > 0 ? (totalPaid / totalSubmitted) * 100 : 0
-  const dsoList = billings.filter((b) => b.status === 'LUNAS' && b.paidDate && b.submittedDate).map((b) => (Number(new Date(b.paidDate).getTime()) - Number(new Date(b.submittedDate).getTime())) / 86400000)
-  const avgDso = dsoList.length ? Math.round(dsoList.reduce((a, b) => a + b, 0) / dsoList.length) : 0
-  const overdueCount = billings.filter((b) => b.isOverdue).length
-  const overdueAmount = billings.filter((b) => b.isOverdue).reduce((a, b) => a + Number(b.amountNetto ?? 0), 0)
+  const totalRealized = $derived(contracts.reduce((a: number, c: any) => a + (c.months ?? []).reduce((x: number, m: any) => x + Number(m.realizedCashIn ?? 0), 0), 0))
+  const submittedList = $derived(billings.filter((b) => b.status !== 'DRAFT'))
+  const totalSubmitted = $derived(submittedList.reduce((a, b) => a + Number(b.amountNetto ?? 0), 0))
+  const totalPaid = $derived(billings.filter((b) => b.status === 'LUNAS').reduce((a, b) => a + Number(b.amountNetto ?? 0), 0))
+  const unbilled = $derived(Math.max(totalRealized - totalSubmitted, 0))
+  const billingRate = $derived(totalRealized > 0 ? (totalSubmitted / totalRealized) * 100 : 0)
+  const collectionRate = $derived(totalSubmitted > 0 ? (totalPaid / totalSubmitted) * 100 : 0)
+  const dsoList = $derived(billings.filter((b) => b.status === 'LUNAS' && b.paidDate && b.submittedDate).map((b) => (Number(new Date(b.paidDate).getTime()) - Number(new Date(b.submittedDate).getTime())) / 86400000))
+  const avgDso = $derived(dsoList.length ? Math.round(dsoList.reduce((a, b) => a + b, 0) / dsoList.length) : 0)
+  const overdueCount = $derived(billings.filter((b) => b.isOverdue).length)
+  const overdueAmount = $derived(billings.filter((b) => b.isOverdue).reduce((a, b) => a + Number(b.amountNetto ?? 0), 0))
 
   let billingSubmitOpen = $state(false)
   let payDialogOpen = $state(false)
   let payBilling: Record<string, any> | null = $state(null)
 
   const monthKey = (d: any) => { const dt = new Date(d); return dt.getFullYear() * 100 + dt.getMonth() + 1; };
-  const submittedByMonth = months.map((m: any) => billings.filter((b) => b.status !== 'DRAFT' && b.submittedDate && monthKey(b.submittedDate) === m.periodYear * 100 + m.periodMonth).reduce((a, b) => a + Number(b.amountNetto ?? 0), 0));
-  const paidByMonth = months.map((m: any) => billings.filter((b) => b.status === 'LUNAS' && b.paidDate && monthKey(b.paidDate) === m.periodYear * 100 + m.periodMonth).reduce((a, b) => a + Number(b.amountNetto ?? 0), 0), 0);
-  const unbilledCum: number[] = []; const outstandingCum: number[] = [];
-  { let u = 0, o = 0; months.forEach((m: any, i: number) => { u = Math.max(u + Number(m.cashInRealized ?? 0) - submittedByMonth[i], 0); unbilledCum.push(u); o = Math.max(o + submittedByMonth[i] - paidByMonth[i], 0); outstandingCum.push(o); }); }
+  const submittedByMonth = $derived(months.map((m: any) => billings.filter((b) => b.status !== 'DRAFT' && b.submittedDate && monthKey(b.submittedDate) === m.periodYear * 100 + m.periodMonth).reduce((a, b) => a + Number(b.amountNetto ?? 0), 0)))
+  const paidByMonth = $derived(months.map((m: any) => billings.filter((b) => b.status === 'LUNAS' && b.paidDate && monthKey(b.paidDate) === m.periodYear * 100 + m.periodMonth).reduce((a, b) => a + Number(b.amountNetto ?? 0), 0), 0))
+  const unbilledCum = $derived.by(() => { const u: number[] = []; let acc = 0; months.forEach((m: any, i: number) => { acc = Math.max(acc + Number(m.cashInRealized ?? 0) - submittedByMonth[i], 0); u.push(acc); }); return u; })
+  const outstandingCum = $derived.by(() => { const o: number[] = []; let acc = 0; months.forEach((m: any, i: number) => { acc = Math.max(acc + submittedByMonth[i] - paidByMonth[i], 0); o.push(acc); }); return o; })
 
   function openBillingSubmit() { billingSubmitOpen = true }
   function openPay(b: Record<string, any>) { payBilling = b; payDialogOpen = true }
@@ -152,7 +153,16 @@
 </div>
 
 {#if billingSubmitOpen}
-<BillingSubmitDialog bind:open={billingSubmitOpen} projectId={project.id} contracts={contracts} onClose={() => (billingSubmitOpen = false)} onSuccess={async () => { billingSubmitOpen = false; await invalidateAll(); }} />
+  <BillingSubmitDialog
+    bind:open={billingSubmitOpen}
+    projectId={project.id}
+    projectCode={billingOptions?.projectCode ?? project.code ?? ''}
+    options={billingOptions?.options ?? []}
+    mainContractName={billingOptions?.mainContract?.name ?? ''}
+    mainContractError={billingOptions?.error ?? (billingOptions === null ? 'Gagal memuat opsi tagihan. Muat ulang halaman.' : '')}
+    onClose={() => (billingSubmitOpen = false)}
+    onSuccess={async () => { billingSubmitOpen = false; await invalidateAll(); }}
+  />
 {/if}
 
 {#if payDialogOpen && payBilling}

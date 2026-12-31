@@ -16,13 +16,13 @@
   import { ROLE_LABELS } from '$lib/roles';
 
   let { data } = $props();
-  const project = data.project as Record<string, any>;
-  const snapshots = (data.snapshots ?? []) as Array<Record<string, any>>;
-  const effectiveRole = ((data as any).effectiveRole ?? (project as any).projectRole ?? (data as any).userRole) as string;
-  const canSnapshot = ['ADMIN', 'KEUANGAN'].includes(effectiveRole);
-  const canReopen = ['ADMIN', 'DIREKSI'].includes(effectiveRole);
-  const closedPeriods = snapshots.map((s) => ({ year: s.periodYear, month: s.periodMonth }));
-  const activity = (Array.isArray(data.activity) ? data.activity : []) as Array<Record<string, any>>;
+  const project = $derived(data.project as Record<string, any>);
+  const snapshots = $derived((data.snapshots ?? []) as Array<Record<string, any>>);
+  const effectiveRole = $derived(((data as any).effectiveRole ?? (project as any).projectRole ?? (data as any).userRole) as string);
+  const canSnapshot = $derived(['ADMIN', 'KEUANGAN'].includes(effectiveRole));
+  const canReopen = $derived(['ADMIN', 'DIREKSI'].includes(effectiveRole));
+  const closedPeriods = $derived(snapshots.map((s) => ({ year: s.periodYear, month: s.periodMonth })));
+  const activity = $derived((Array.isArray(data.activity) ? data.activity : []) as Array<Record<string, any>>);
   const yearOptions = Array.from({ length: 11 }, (_, i) => new Date().getFullYear() - 5 + i);
 
   // state
@@ -36,7 +36,7 @@
   let reopenForm = $state({ periodMonth: '' as number | '', periodYear: '' as number | '', reason: '' });
   let viewOpen = $state(false);
   let viewLoading = $state(false);
-  let viewSnapshot: any = null;
+  let viewSnapshot = $state<any>(null);
 
   async function createSnapshot() {
     if (formSaving) return;

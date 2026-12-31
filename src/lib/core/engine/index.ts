@@ -18,5 +18,6 @@ export * from './portfolioCashFlow';
 export * from './progressComparison';
 export * from './billingMatrix';
 export * from './billingKpi';
+export * from './billingPeriods';
 export * from './financeBilling';
 export * from './projectDirectionSummary';

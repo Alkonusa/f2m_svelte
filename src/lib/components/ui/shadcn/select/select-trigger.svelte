@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { Select as SelectPrimitive } from "bits-ui";
-	import ChevronDownIcon from "@lucide/svelte/icons/chevron-down";
+	import { ChevronDown as ChevronDownIcon } from '@lucide/svelte';
 	import { cn } from "$lib/cn";
 
 	let {

@@ -5,22 +5,23 @@
 # SvelteKit 3 mensyaratkan Node >= 22.17
 # ---------------------------------------------------------------------------
 FROM node:22-alpine AS base
-RUN apk add --no-cache libc6-compat openssl
+RUN apk add --no-cache libc6-compat openssl \
+ && npm install -g bun@1.3.5
 WORKDIR /app
 
 # ---------------------------------------------------------------------------
 # Dependensi penuh (untuk build)
 # ---------------------------------------------------------------------------
 FROM base AS deps
-COPY package.json package-lock.json ./
-RUN npm ci
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
 
 # ---------------------------------------------------------------------------
 # Dependensi produksi (runtime: Prisma CLI untuk migrate, Prisma Client, dll.)
 # ---------------------------------------------------------------------------
 FROM base AS prod-deps
-COPY package.json package-lock.json ./
-RUN npm ci --omit=dev
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile --production
 
 # ---------------------------------------------------------------------------
 # Build SvelteKit (adapter-node) + compile seeder TypeScript
@@ -29,7 +30,7 @@ FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN ./node_modules/.bin/prisma generate
-RUN npm run build
+RUN bun run build
 
 # Compile prisma/seed.ts menjadi prisma/seed.js mandiri.
 # Dependensi runtime dibiarkan eksternal karena sudah ada di node_modules runner;
@@ -61,7 +62,6 @@ COPY --from=prod-deps /app/node_modules ./node_modules
 
 # Hasil build adapter-node + aset
 COPY --from=builder /app/build ./build
-COPY --from=builder /app/public ./public
 COPY --from=builder /app/package.json ./package.json
 
 # Schema, migrasi, seed terkompilasi

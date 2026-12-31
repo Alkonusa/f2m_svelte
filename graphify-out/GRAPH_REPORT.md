@@ -1,86 +1,91 @@
-# Graph Report - svelte  (2026-12-30)
+# Graph Report - f2m_svelte  (2026-12-31)
 
 ## Corpus Check
-- 389 files · ~328,015 words
+- 395 files · ~340,179 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 59 file(s) not represented in the graph (top: .csv 53, (none) 3, .example 1)
+- Unclassified: 60 file(s) not represented in the graph (top: .csv 53, (none) 3, .example 1)
 
 ## Summary
-- 3259 nodes · 7198 edges · 220 communities (155 shown, 65 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 216 edges (avg confidence: 0.86)
+- 3455 nodes · 7654 edges · 226 communities (151 shown, 75 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 218 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
+
+## Graph Freshness
+- Built from commit: `ff271607`
+- Run `git rev-parse HEAD` and compare to check if the graph is stale.
+- Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - validate_data.py
-- shadcn/ui Component Installer
-- Design Search BM25 Core
-- Python Import Helpers (Skills)
-- cashFlowService.ts
+- .__init__
+- scripts/core.py
+- design_system.py
+- seed.js
 - gray
 - Billing Reminder Service
-- paymentTermService.ts
+- billingService.ts
 - projectService.ts
 - financeBillingService.ts
 - slide_search_core.py
-- Brand Tokens Sync Tests
-- NumericInput
+- pathlib
+- test_data_contracts.py
 - Finance PO Rows
 - Auth Access Control
 - Project Excel Exporter
 - Banner Design Reference
 - Billing KPI Contracts
 - Billing Totals & Terms
-- authenticate.ts
-- decimal.ts
+- ProgressEditor.svelte
+- projectDirectionSummary.ts
 - requireUser
 - Icon Generation Scripts
 - seed.ts
 - AppShell.svelte
 - HTML Token Validator
-- @sveltejs/kit
+- notifications/+server.ts
 - Tailwind Config Generator Tests
 - Accessibility Patterns Reference
 - Cash Flow Chart Series
-- test_design_system_mode.py
 - roles.ts
-- roundMoney
+- po/+page.svelte
+- progressForm.ts
 - Procurement Budget Schemas
 - listProcurementMatrix
 - generate slide
 - design tokens starter
 - DesignSystemGenerator
 - errorMessage
-- errorMessage
+- dto.ts
 - SvelteKit Layout Types
 - docker compose
 - test_style_taxonomy.py
-- Button.svelte
-- fetch background
+- users/+page.svelte
+- json
 - design tokens starter 2
 - billing/+page.svelte
-- activityService.ts
-- billing/+page.svelte
+- Period
+- Button.svelte
 - token
 - errors.ts
 - design tokens starter 3
-- closing/+page.svelte
+- paymentTermService.ts
 - slides layout patterns
 - tailwind config gen
 - extract colors
-- cip/core.py
+- csv
 - test catalog refresh
-- PurchaseOrderDialog.svelte
-- poSplitter.ts
+- procurement/+page.svelte
+- liquidityEngine.ts
 - bits-ui
-- project
+- project.ts
 - cn.ts
 - validate asset
 - radius
 - test web stack freshness
-- common.ts
+- .generate
 - design tokens starter 5
 - test tailwind config gen
-- cip/generate.py
+- Modal.svelte
 - test core
 - test core 2
 - dependencies
@@ -89,79 +94,78 @@
 - tsconfig
 - po/+page.svelte
 - cip design
-- argparse
+- TestNativeDesktopStackFreshness
 - embed tokens
 - validate tokens
-- design tokens starter 6
+- card
 - cashflow/+page.svelte
 - cip style guide
 - icon design
 - inject brand context
-- csv
-- authenticate.ts
-- server/index.ts
-- read_rows
+- TestThresholdGate
+- PurchaseOrderDialog.svelte
+- cip/generate.py
+- TestGeneratedCatalogContract
 - user
 - logo design
 - sync brand to tokens
 - generate tokens
-- design tokens starter 7
+- closing/+page.svelte
 - design tokens starter 8
-- finance
+- cashFlowService.ts
 - slides copywriting formulas
-- dto.ts
-- _select_palette_for_mode
+- _palette_is_dark
+- cashInCalculator.ts
 - svelte
 - slides html template
-- getPortfolioSummary
-- core 4
-- design tokens starter 9
+- services/index.ts
+- BM25
+- read_rows
 - shadcn components
 - cip deliverable guide
 - slides strategies
 - social photos design
 - SKILL
-- procurement/+page.svelte
+- tagihan/+page.svelte
 - UI/UX Specification — F2M Schedule MOS & Cash Flow
-- TestThresholdGate
+- button
 - RENCANA REWRITE SVELTEKIT
 - logo style guide
 - LICENSE
 - canvas design system
-- TestBm25CoreBehavior
+- _select_palette_for_mode
 - 6. Halaman & Spesifikasi Detail
 - RENCANA REWRITE SVELTEKIT 2
-- primitive
+- _filter_anti_patterns_for_mode
 - 7. Katalog Dialog & Alur Form
-- design tokens starter 10
-- design tokens starter 11
-- procurementService.ts
+- money.ts
+- xl
+- po/export/+server.ts
 - button.svelte
 - sheet-content.svelte
 - aliases
-- Period
+- decimal.js
 - env stub
-- design tokens starter 14
-- seed.js
+- none
+- input
 - package.json
 - tailwind utilities
-- BM25
+- 6.4 `/projects/[id]` — Workspace Proyek
 - 3. Design System
-- financeBilling.ts
-- financeBillingExcelExporter.ts
-- billing.ts
-- svelte
-- Modal.svelte
-- design tokens starter 21
-- design tokens starter 22
-- design tokens starter 23
-- design tokens starter 24
+- tagihan/+server.ts
+- $type
+- radius
+- lg
+- finance.ts
+- sm
+- po/+server.ts
+- padding-y
+- 16
 - design tokens starter 25
-- design tokens starter 26
+- 1
 - RENCANA REWRITE SVELTEKIT 3
 - RENCANA REWRITE SVELTEKIT 4
 - 5. App Shell & Navigasi
-- buildProjectExcelReport
 - banner sizes and styles
 - brand guideline template
 - semantic tokens
@@ -202,35 +206,42 @@
 - RENCANA REWRITE SVELTEKIT 6
 - ProgressBar.svelte
 - 0. Cara Memakai Dokumen Ini (untuk AI Agent)
-- 6.4 `/projects/[id]` — Workspace Proyek
-- vite.config.ts
-- _palette_is_dark
-- activity.ts
-- split_values
-- BM25
-- serializers.ts
+- TestFixtureValidation
+- 3
+- 8
+- destructive
+- destructive-foreground
+- TestBm25CoreBehavior
+- muted
+- primary-foreground
 - dropdown-menu-content.svelte
 - tabs-content.svelte
 - svelte-sonner
-- decimal.js
-- $type
-- app.d.ts
-- 50
-- 800
-- white
+- secondary-foreground
+- billing.ts
+- userRules.ts
+- BM25
+- separator.svelte
+- BM25
+- api/users/+server.ts
+- poSplitter.ts
+- read/+server.ts
+- server/index.ts
+- tsx@^4.23.18
+- @types/node@^24.19.5
 - 12. Testing & Verifikasi QA
 
 ## God Nodes (most connected - your core abstractions)
-1. `requireUser()` - 105 edges
-2. `toErrorResponse()` - 86 edges
-3. `svelte` - 71 edges
+1. `requireUser()` - 107 edges
+2. `toErrorResponse()` - 88 edges
+3. `svelte` - 72 edges
 4. `cn()` - 56 edges
 5. `@sveltejs/kit` - 52 edges
-6. `errorMessage()` - 48 edges
+6. `errorMessage()` - 47 edges
 7. `apiRequest()` - 45 edges
-8. `Period` - 39 edges
+8. `Period` - 40 edges
 9. `requireRoleUser()` - 38 edges
-10. `bits-ui` - 36 edges
+10. `roundMoney()` - 36 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `10. Copywriting & Bahasa` --references--> `apiRequest()`  [INFERRED]
@@ -239,9 +250,9 @@
   UI_UX_SPEC.md → src/lib/api.ts
 - `4.11 Grafik (Recharts)` --references--> `formatCurrency()`  [INFERRED]
   UI_UX_SPEC.md → src/lib/format.ts
-- `4. Komponen UI (Spesifikasi)` --references--> `cn()`  [INFERRED]
-  UI_UX_SPEC.md → src/lib/cn.ts
 - `3.6 Format Data & Angka` --references--> `formatCurrencyExact()`  [INFERRED]
+  UI_UX_SPEC.md → src/lib/format.ts
+- `6.4.7 Tab 4 — Tutup Periode & Audit` --references--> `formatDateTime()`  [INFERRED]
   UI_UX_SPEC.md → src/lib/format.ts
 
 ## Import Cycles
@@ -258,99 +269,99 @@
 - **Brand Identity System** — _opencode_skills_brand_skill_brand_skill, _opencode_skills_brand_references_voice_framework_brand_voice_framework, _opencode_skills_brand_references_visual_identity_visual_identity_basics, _opencode_skills_brand_references_messaging_framework_messaging_framework, _opencode_skills_brand_references_consistency_checklist_brand_consistency_checklist [INFERRED 0.85]
 - **UI Styling Reference System (Tailwind + shadcn/ui)** — opencode_skills_ui_styling_references_tailwind_customization_tailwind_customization, opencode_skills_ui_styling_references_shadcn_components_shadcn_component_reference, opencode_skills_ui_styling_references_shadcn_theming_shadcn_theming_customization, opencode_skills_ui_styling_references_shadcn_accessibility_shadcn_accessibility_patterns [INFERRED 0.85]
 
-## Communities (220 total, 65 thin omitted)
+## Communities (226 total, 75 thin omitted)
 
 ### Community 0 - "validate_data.py"
-Cohesion: 0.06
-Nodes (44): read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons, TestCurrentReactGuidance, TestSemanticColors, TestGeneratedCatalogContract, _catalog_date(), _check_app_interface_contract() (+36 more)
+Cohesion: 0.07
+Nodes (43): read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons, TestCurrentReactGuidance, TestSemanticColors, _catalog_date(), _check_app_interface_contract(), _check_catalog_contract() (+35 more)
 
-### Community 2 - "Design Search BM25 Core"
-Cohesion: 0.06
-Nodes (31): BM25, _contains_phrase(), detect_domain(), _domain_keywords(), _exact_match_diagnostic(), _exact_row_identity(), _exact_stack_identifier(), _file_signature() (+23 more)
+### Community 2 - "scripts/core.py"
+Cohesion: 0.07
+Nodes (30): _contains_phrase(), detect_domain(), _domain_keywords(), _exact_match_diagnostic(), _exact_row_identity(), _exact_stack_identifier(), _file_signature(), _get_bm25() (+22 more)
 
-### Community 3 - "Python Import Helpers (Skills)"
+### Community 3 - "design_system.py"
 Cohesion: 0.04
-Nodes (21): ansi_ljust(), _detect_page_type(), format_ascii_box(), format_markdown(), format_master_md(), format_page_override_md(), generate_design_system(), _generate_intelligent_overrides() (+13 more)
+Nodes (23): ansi_ljust(), _contrast_ratio(), _derive_dark_palette(), _detect_page_type(), format_ascii_box(), format_markdown(), format_master_md(), format_page_override_md() (+15 more)
 
-### Community 4 - "cashFlowService.ts"
-Cohesion: 0.15
-Nodes (19): date-fns, formatIsoDate(), reconcileCashOutBatch(), assertPeriodWithinProject(), CashFlowReconciliationDTO, computeProjectCashFlow(), PeriodReopenDTO, ProgressTarget (+11 more)
+### Community 4 - "seed.js"
+Cohesion: 0.23
+Nodes (24): aggregatePeriodAmounts(), assertPercentageRange(), assertPeriod(), calculateContractCashIn(), calculateLiquidityMatrix(), calculatePortfolioCashIn(), calculateProgressAmountMonths(), calculateProgressCashInAmount() (+16 more)
 
 ### Community 5 - "gray"
-Cohesion: 0.11
-Nodes (19): $type, $value, $type, $value, $type, $value, $type, $value (+11 more)
+Cohesion: 0.05
+Nodes (53): $type, $value, $type, $value, $type, $value, $type, $value (+45 more)
 
 ### Community 6 - "Billing Reminder Service"
-Cohesion: 0.07
-Nodes (39): paymentTermDueDate(), BILLING_REMINDER_OFFSET_DAYS, billingPlanToDTO(), BillingReminderDispatchResult, BillingReminderInput, BillingReminderPlanItem, buildBillingDueReminderPlan(), buildOverdueReminderPlan() (+31 more)
+Cohesion: 0.06
+Nodes (44): BILLING_REMINDER_OFFSET_DAYS, billingPlanToDTO(), BillingReminderDispatchResult, BillingReminderInput, BillingReminderPlanItem, buildBillingDueReminderPlan(), buildOverdueReminderPlan(), computeOverdueCycle() (+36 more)
 
-### Community 7 - "paymentTermService.ts"
-Cohesion: 0.17
-Nodes (26): buildReconciledPaymentTerms(), decimalToPercentString(), BillingWithContract, ContractBillingStatusValue, createContractBilling(), isOverdue(), markContractBillingPaid(), periodFromIsoDate() (+18 more)
+### Community 7 - "billingService.ts"
+Cohesion: 0.22
+Nodes (19): BillingPeriodOption, authorizeProjectAccess(), decimalToPercentString(), BillingPeriodOptionsDTO, BillingWithContract, ContractBillingStatusValue, createContractBilling(), deleteContractBilling() (+11 more)
 
 ### Community 8 - "projectService.ts"
-Cohesion: 0.24
-Nodes (27): sumMoney(), withTransaction(), authorizeGlobalAccess(), authorizeProjectAccess(), logActivity(), assertFieldPermissions(), decimalToString(), deleteContractBilling() (+19 more)
+Cohesion: 0.18
+Nodes (32): normalizeUsername(), hashPassword(), withTransaction(), ConflictError, authorizeGlobalAccess(), logActivity(), assertFieldPermissions(), createPeriodSnapshot() (+24 more)
 
 ### Community 9 - "financeBillingService.ts"
-Cohesion: 0.19
-Nodes (15): FinanceBillingCalcRow, FinanceBillingDisplayStatus, accessibleProjectWhere(), collectFinanceBillingDataset(), collectFinanceBillings(), FinanceBillingFilterOptionsDTO, FinanceBillingPaginationDTO, FinanceBillingRowDTO (+7 more)
+Cohesion: 0.13
+Nodes (29): billingDisplayStatus(), compareFinanceBillingRows(), daysUntilDue(), FinanceBillingCalcRow, FinanceBillingDisplayStatus, FinanceBillingKpiSummary, FinanceBillingProjectSummary, isBillingOverdue() (+21 more)
 
 ### Community 10 - "slide_search_core.py"
-Cohesion: 0.11
-Nodes (16): format_context(), format_result(), main(), calculate_pattern_break(), detect_domain(), get_background_config(), get_color_for_emotion(), get_layout_for_goal() (+8 more)
+Cohesion: 0.08
+Nodes (17): format_context(), format_result(), main(), BM25, calculate_pattern_break(), detect_domain(), get_background_config(), get_color_for_emotion() (+9 more)
 
-### Community 11 - "Brand Tokens Sync Tests"
-Cohesion: 0.09
-Nodes (7): test_sync_parses_bundled_starter_template(), main(), _run(), test_flags_hardcoded_hex_sharing_line_with_token(), test_token_only_line_reports_no_violation(), main(), ShadcnInstaller
+### Community 11 - "pathlib"
+Cohesion: 0.05
+Nodes (9): test_sync_parses_bundled_starter_template(), main(), _run(), test_flags_hardcoded_hex_sharing_line_with_token(), test_token_only_line_reports_no_violation(), main(), ShadcnInstaller, TestMetricMath (+1 more)
 
-### Community 12 - "NumericInput"
-Cohesion: 0.12
-Nodes (21): BillingPeriodContextInput, NumericInput, CashOutReconciliationBatchResult, CashOutReconciliationInput, CashOutReconciliationResult, LiquidityInput, LiquidityMonthRow, LiquidityResult (+13 more)
+### Community 12 - "test_data_contracts.py"
+Cohesion: 0.47
+Nodes (3): split_values(), style_identities(), TestStyleIdentityContract
 
 ### Community 13 - "Finance PO Rows"
-Cohesion: 0.07
-Nodes (48): compareFinancePoRows(), compareFinancePoTermRows(), daysBetweenDateOnly(), FINANCE_PO_DUE_SOON_DAYS, FINANCE_PO_STATUS_PRIORITY, FINANCE_PO_STATUSES, FinancePoKpiInput, FinancePoKpiSummary (+40 more)
+Cohesion: 0.09
+Nodes (37): compareFinancePoRows(), compareFinancePoTermRows(), daysBetweenDateOnly(), FINANCE_PO_DUE_SOON_DAYS, FINANCE_PO_STATUS_PRIORITY, FINANCE_PO_STATUSES, FinancePoKpiInput, FinancePoKpiSummary (+29 more)
 
 ### Community 14 - "Auth Access Control"
-Cohesion: 0.15
-Nodes (23): LogActivityInput, ALL_ACTIONS, AUDIT_ENTITIES, AuditEntity, ENTITY_FIELDS, EntityPolicy, FIELD_TEAM_ACTION_POLICY, FIELD_TEAM_FIELD_POLICY (+15 more)
+Cohesion: 0.09
+Nodes (34): @prisma/client, DbClient, globalForPrisma, TRANSACTION_OPTIONS, ForbiddenError, UnauthorizedError, AccessMode, AuthorizeOptions (+26 more)
 
 ### Community 15 - "Project Excel Exporter"
-Cohesion: 0.12
-Nodes (42): addHeaderRow(), addInfoRow(), addKpiRow(), addSectionRow(), addSpannedRow(), addTitleBlock(), addTotalRow(), borderRange() (+34 more)
+Cohesion: 0.09
+Nodes (51): FINANCE_BILLING_STATUS_LABELS, addKpiRow(), BILLING_COLUMNS, buildBillingSheet(), buildFinanceBillingExcelReport(), buildProjectSheet(), FinanceBillingExcelReport, PROJECT_COLUMNS (+43 more)
 
 ### Community 16 - "Banner Design Reference"
 Cohesion: 0.08
 Nodes (37): Banner Sizes and Art Direction Styles Reference, Banner Safe Zones, Banner Design Multi-Format Creative System, Asset Approval Checklist, Asset Organization Guide, Asset Metadata Schema, Brand Guidelines Template, Brand Color Compliance Validation (+29 more)
 
 ### Community 17 - "Billing KPI Contracts"
-Cohesion: 0.12
-Nodes (29): BillingKpiContractInput, BillingKpiContractSummary, BillingKpiInput, BillingKpiResult, BillingPeriodContext, BillingStatusValue, buildBillingKpi(), calculateBillingNettoAmount() (+21 more)
+Cohesion: 0.10
+Nodes (32): date-fns, BillingKpiContractInput, BillingKpiContractSummary, BillingKpiEntryInput, BillingKpiInput, BillingKpiResult, BillingPeriodContext, BillingStatusValue (+24 more)
 
 ### Community 18 - "Billing Totals & Terms"
-Cohesion: 0.09
-Nodes (29): BillingKpiEntryInput, DateInput, percentOf(), aggregatePoCashOutRows(), effectiveCashOutDate(), EffectiveDateCarrier, formatDateOnly(), LegacyPaymentType (+21 more)
+Cohesion: 0.10
+Nodes (34): MONEY_DECIMAL_PLACES, PERCENT_DECIMAL_PLACES, percentOf(), roundMoney(), sumMoney(), toDecimal(), toMoneyString(), toPlainString() (+26 more)
 
-### Community 19 - "authenticate.ts"
-Cohesion: 0.11
-Nodes (23): @prisma/client, normalizeUsername(), generateTemporaryPassword(), hashPassword(), randomChar(), resolveBcryptCost(), TEMPORARY_PASSWORD_LENGTH, db (+15 more)
+### Community 19 - "ProgressEditor.svelte"
+Cohesion: 0.08
+Nodes (28): action, baseline, buildContractPayload(), closedSet, contractErrors, dirtyCount, draft, errorId() (+20 more)
 
-### Community 20 - "decimal.ts"
-Cohesion: 0.20
-Nodes (17): calculateProgressCashInAmount(), resolvePercentage(), assertPercentageRange(), HUNDRED, MONEY_DECIMAL_PLACES, PERCENT_DECIMAL_PLACES, roundPercent(), toDecimal() (+9 more)
+### Community 20 - "projectDirectionSummary.ts"
+Cohesion: 0.27
+Nodes (10): HUNDRED, buildProjectDirectionSummary(), calculateWeightedCumulativeProgress(), latestCumulativeProgress(), ProjectDirectionContractInput, ProjectDirectionContractMonthInput, ProjectDirectionContractProgress, ProjectDirectionSummary (+2 more)
 
 ### Community 21 - "requireUser"
 Cohesion: 0.09
-Nodes (44): requireRole(), requireRoleUser(), requireUser(), toErrorResponse(), listFinancePurchaseOrders(), listAssignableUsers(), syncRemindersForUser(), listAllUsers() (+36 more)
+Nodes (41): @sveltejs/kit, variables, requireRoleUser(), requireUser(), toErrorResponse(), syncRemindersForUser(), listAllUsers(), PurchaseOrderUpsertInput (+33 more)
 
 ### Community 22 - "Icon Generation Scripts"
-Cohesion: 0.10
-Nodes (13): apply_color(), apply_viewbox_size(), extract_svgs(), generate_batch(), generate_icon(), generate_sizes(), load_env(), main() (+5 more)
+Cohesion: 0.07
+Nodes (17): generate_html(), get_deliverable_info(), get_image_base64(), main(), apply_color(), apply_viewbox_size(), extract_svgs(), generate_batch() (+9 more)
 
 ### Community 23 - "seed.ts"
-Cohesion: 0.15
-Nodes (15): DemoUser, SeedBudgetItem, SeedContract, SeedPurchaseOrder, BCRYPT_COST, BUDGET_ITEMS, CONTRACTS, dateOnly() (+7 more)
+Cohesion: 0.12
+Nodes (19): BCRYPT_COST, BUDGET_ITEMS, CONTRACTS, DEMO_USERS, DemoUser, DIVISIONS, prisma, PROGRESS_PLANS (+11 more)
 
 ### Community 24 - "AppShell.svelte"
 Cohesion: 0.04
@@ -360,10 +371,6 @@ Nodes (26): visibleNavigationFor(), canMarkAll, collapsed, confirmPw, currentPw,
 Cohesion: 0.13
 Nodes (12): get_context(), is_allowed_exception(), is_allowed_rgba(), is_inside_block(), load_css_variables(), main(), print_result(), print_summary() (+4 more)
 
-### Community 26 - "@sveltejs/kit"
-Cohesion: 0.18
-Nodes (10): @sveltejs/kit, variables, listFinanceBillings(), markAllNotificationsRead(), markNotificationRead(), GET(), QUERY_KEYS, PATCH() (+2 more)
-
 ### Community 28 - "Accessibility Patterns Reference"
 Cohesion: 0.09
 Nodes (23): Form Accessibility, Keyboard Navigation & Focus Management, Radix UI Primitives foundation, Screen Reader Support (semantic HTML, ARIA, live regions), shadcn/ui Accessibility Patterns, WCAG Color Contrast (AA 4.5:1, AAA 7:1), Component Customization via cva variants & className override, CSS Variable Theming System (HSL vars, :root/.dark) (+15 more)
@@ -372,41 +379,41 @@ Nodes (23): Form Accessibility, Keyboard Navigation & Focus Management, Radix UI
 Cohesion: 0.14
 Nodes (22): addAmount(), aggregateCashFlowSeries(), buildCashFlowChartSeries(), buildCashFlowSeriesAmounts(), CashFlowChartContractInput, CashFlowChartContractMonthInput, CashFlowChartItemInput, CashFlowChartItemPeriodInput (+14 more)
 
-### Community 30 - "test_design_system_mode.py"
-Cohesion: 0.14
-Nodes (6): _filter_anti_patterns_for_mode(), _query_wants_dark(), _resolve_color_mode(), _style_is_dark_primary(), TestAntiPatternGating, TestModeResolution
+### Community 30 - "roles.ts"
+Cohesion: 0.04
+Nodes (48): ALL_ROLES, isNavItemActive(), NAV_GROUPS, NavGroup, NavItem, BILLING_LABELS, config, { kind, value } (+40 more)
 
-### Community 31 - "roles.ts"
-Cohesion: 0.05
-Nodes (37): ALL_ROLES, isNavItemActive(), NAV_GROUPS, NavGroup, NavItem, BILLING_LABELS, config, { kind, value } (+29 more)
+### Community 31 - "po/+page.svelte"
+Cohesion: 0.07
+Nodes (33): FINANCE_PO_STATUS_LABELS, PO_PAYMENT_METHOD_LABELS, PO_PAYMENT_TERM_STATUS_LABELS, addKpiRow(), buildFinancePoExcelReport(), buildPoSheet(), buildTermSheet(), FinancePoExcelReport (+25 more)
 
-### Community 32 - "roundMoney"
-Cohesion: 0.15
-Nodes (25): calculateContractCashIn(), ensureMonth(), calculateContractCashInRealization(), calculatePortfolioCashIn(), sum(), calculateProgressAmountMonths(), calculateProgressDeltas(), roundMoney() (+17 more)
+### Community 32 - "progressForm.ts"
+Cohesion: 0.16
+Nodes (27): buildProgressPayload(), buildProgressValues(), CashFlowMonth, cellKey(), ClosedPeriod, closedPeriodIndex(), ContractLike, contractMonthIndex() (+19 more)
 
 ### Community 33 - "Procurement Budget Schemas"
 Cohesion: 0.09
-Nodes (22): BudgetItemCreateInput, budgetItemCreateSchema, BudgetItemUpdateInput, budgetItemUpdateSchema, deleteBudgetItemSchema, PaymentTermActionInput, paymentTermActionSchema, paymentTermInputSchema (+14 more)
+Nodes (26): assertTermKindUniqueness(), BudgetItemCreateInput, budgetItemCreateSchema, BudgetItemUpdateInput, budgetItemUpdateSchema, deleteBudgetItemSchema, PaymentTermActionInput, paymentTermActionSchema (+18 more)
 
 ### Community 34 - "listProcurementMatrix"
-Cohesion: 0.22
-Nodes (16): listProjectActivity(), listContractBillings(), getProjectCashFlow(), listPeriodSnapshots(), readValidation(), listProcurementMatrix(), GET(), GET() (+8 more)
+Cohesion: 0.34
+Nodes (14): listProjectActivity(), listContractBillings(), getProjectCashFlow(), listPeriodSnapshots(), readValidation(), listProcurementMatrix(), CashFlowAction, GET() (+6 more)
 
 ### Community 35 - "generate slide"
 Cohesion: 0.13
-Nodes (11): _e(), generate_chart_slide(), generate_cta_slide(), generate_deck(), generate_metrics_slide(), generate_problem_slide(), generate_solution_slide(), generate_testimonial_slide() (+3 more)
+Nodes (10): _e(), generate_chart_slide(), generate_cta_slide(), generate_deck(), generate_metrics_slide(), generate_problem_slide(), generate_solution_slide(), generate_testimonial_slide() (+2 more)
 
 ### Community 36 - "design tokens starter"
-Cohesion: 0.06
-Nodes (34): $type, $value, $type, $value, $type, $value, $type, $value (+26 more)
+Cohesion: 0.09
+Nodes (22): $type, $value, $type, $value, $type, $value, $type, $value (+14 more)
 
 ### Community 38 - "errorMessage"
-Cohesion: 0.06
-Nodes (50): API_REQUEST_TIMEOUT_MS, ApiClientError, ApiErrorBody, apiRequest(), errorMessage(), fallbackHttpCode(), fallbackHttpMessage(), fieldErrorMessage() (+42 more)
+Cohesion: 0.04
+Nodes (74): API_REQUEST_TIMEOUT_MS, ApiClientError, ApiErrorBody, apiRequest(), errorMessage(), fallbackHttpCode(), fallbackHttpMessage(), fieldErrorMessage() (+66 more)
 
-### Community 39 - "errorMessage"
-Cohesion: 0.05
-Nodes (37): form, globalError, load(), loading, { open = $bindable(false), projectId, contractId, contract, onClose, onSuccess }, errors, f, fe() (+29 more)
+### Community 39 - "dto.ts"
+Cohesion: 0.07
+Nodes (30): ActivityDateRange, buildActivityDateRange(), ActivityLogDTO, AdminActivityLogDTO, AdminActivityLogFilterOptions, AdminActivityLogPageDTO, readValueProjectId(), ContractBillingDTO (+22 more)
 
 ### Community 40 - "SvelteKit Layout Types"
 Cohesion: 0.09
@@ -416,45 +423,49 @@ Nodes (21): EnsureDefined, ErrorProps, Expand, LayoutData, LayoutParams, LayoutP
 Cohesion: 0.10
 Nodes (20): container_name, driver, environment, healthcheck, image, ports, restart, volumes (+12 more)
 
-### Community 43 - "Button.svelte"
-Cohesion: 0.06
-Nodes (29): { tone = 'slate', dot = false, title, class: cls = '', children }, tones, mapped, Props, sizes, { variant = 'primary', size = 'md', type = 'button', form, loading = false, disabled = false, onclick, children, class: cls = '', title, ariaLabel, ...rest }, variants, { title, description, action } (+21 more)
+### Community 42 - "test_style_taxonomy.py"
+Cohesion: 0.10
+Nodes (6): _query_wants_dark(), _resolve_color_mode(), _style_is_dark_primary(), TestModeResolution, read_rows(), TestStyleTaxonomy
 
-### Community 44 - "fetch background"
-Cohesion: 0.11
-Nodes (11): format_output(), generate_design_brief(), generate_css_for_background(), get_background_image(), get_curated_images(), get_overlay_css(), get_pexels_search_url(), load_backgrounds_config() (+3 more)
+### Community 43 - "users/+page.svelte"
+Cohesion: 0.05
+Nodes (34): { tone = 'info', title, children }, variants, { tone = 'slate', dot = false, title, class: cls = '', children }, tones, mapped, Props, sizes, { variant = 'primary', size = 'md', type = 'button', form, loading = false, disabled = false, onclick, children, class: cls = '', title, ariaLabel, ...rest } (+26 more)
+
+### Community 44 - "json"
+Cohesion: 0.07
+Nodes (16): format_brief(), format_results(), main(), format_output(), generate_design_brief(), generate_css_for_background(), get_background_image(), get_curated_images() (+8 more)
 
 ### Community 45 - "design tokens starter 2"
 Cohesion: 0.11
 Nodes (19): $type, $value, background, foreground, muted-foreground, primary, primary-hover, secondary (+11 more)
 
 ### Community 46 - "billing/+page.svelte"
-Cohesion: 0.08
-Nodes (24): accent, iconBox, { label, value, hint, tone = 'default', icon, children }, billings, billingSubmitOpen, canManage, cashFlow, { data } (+16 more)
+Cohesion: 0.07
+Nodes (28): avgDso, billingOptions, billingRate, billings, billingSubmitOpen, canManage, cashFlow, collectionRate (+20 more)
 
-### Community 47 - "activityService.ts"
-Cohesion: 0.24
-Nodes (9): ActivityDateRange, buildActivityDateRange(), ActivityLogDTO, AdminActivityLogDTO, AdminActivityLogFilterOptions, AdminActivityLogPageDTO, collectProjectEntityIds(), listActivityLogs() (+1 more)
+### Community 47 - "Period"
+Cohesion: 0.10
+Nodes (27): BillingPeriodContextInput, BillingRealizationMonthInput, BillingMatrixContractMonthInput, BillingMatrixEntryInput, BillingMatrixPeriodValue, ContractCashInConfig, ProgressPlanInput, NumericInput (+19 more)
 
-### Community 48 - "billing/+page.svelte"
-Cohesion: 0.06
-Nodes (37): canvas, ChartSeries, compact(), hasData, { labels, series, ariaLabel, emptyText = 'Belum ada data untuk digambarkan.', defaultOpen = true }, open, render(), currencyExactFormatter (+29 more)
+### Community 48 - "Button.svelte"
+Cohesion: 0.09
+Nodes (22): blockingReasons, canvas, ChartSeries, compact(), hasData, { labels, series, ariaLabel, emptyText = 'Belum ada data untuk digambarkan.', defaultOpen = true }, open, render() (+14 more)
 
 ### Community 49 - "token"
-Cohesion: 0.23
-Nodes (11): handle(), PUBLIC_PATHS, PUBLIC_PREFIXES, setSessionCookie(), getSecret(), resolveSessionTtlSeconds(), SESSION_COOKIE, SessionPayload (+3 more)
+Cohesion: 0.07
+Nodes (35): App, Error, Locals, PageData, handle(), PUBLIC_PATHS, PUBLIC_PREFIXES, DEMO_ACCOUNTS (+27 more)
 
 ### Community 50 - "errors.ts"
-Cohesion: 0.11
-Nodes (23): AppError, AppErrorOptions, ErrorBody, ErrorCode, ErrorLogContext, isAppError(), logRouteError(), NormalizedError (+15 more)
+Cohesion: 0.18
+Nodes (16): AppErrorOptions, ErrorBody, ErrorCode, ErrorLogContext, isAppError(), logRouteError(), NormalizedError, normalizeError() (+8 more)
 
 ### Community 51 - "design tokens starter 3"
-Cohesion: 0.11
-Nodes (20): $type, $value, $type, $value, $type, $value, $type, $value (+12 more)
+Cohesion: 0.12
+Nodes (16): $type, $value, $type, $value, $type, $value, $type, $value (+8 more)
 
-### Community 52 - "closing/+page.svelte"
-Cohesion: 0.10
-Nodes (19): activity, canReopen, canSnapshot, closedPeriods, { data }, effectiveRole, form, formError (+11 more)
+### Community 52 - "paymentTermService.ts"
+Cohesion: 0.17
+Nodes (32): buildReconciledPaymentTerms(), canonicalTermLabel(), termKindFromLabel(), validateTermBalance(), decimalToMoneyString(), omitKeys(), pickDefined(), canonicalizeTermLabels() (+24 more)
 
 ### Community 53 - "slides layout patterns"
 Cohesion: 0.15
@@ -464,21 +475,21 @@ Nodes (15): Slides Create Task (invoke slides skill for persuasive HTML slides w
 Cohesion: 0.20
 Nodes (11): calculateCompliance(), colorDistance(), displayPalette(), extractHexColors(), findNearestBrandColor(), fs, generateImageMagickCommand(), hexToRgb() (+3 more)
 
-### Community 56 - "cip/core.py"
-Cohesion: 0.09
-Nodes (11): detect_domain(), get_cip_brief(), _load_csv(), search(), search_all(), _search_csv(), detect_domain(), _load_csv() (+3 more)
+### Community 56 - "csv"
+Cohesion: 0.07
+Nodes (13): detect_domain(), get_cip_brief(), _load_csv(), search(), search_all(), _search_csv(), detect_domain(), _load_csv() (+5 more)
 
-### Community 58 - "PurchaseOrderDialog.svelte"
-Cohesion: 0.14
-Nodes (15): balanceError, checkBalance(), distributeEven(), editingTermId, editTermForm, form, globalError, load() (+7 more)
+### Community 58 - "procurement/+page.svelte"
+Cohesion: 0.07
+Nodes (27): budgetDialogOpen, budgetEditId, canEditMos, canManage, canPay, { data }, divColor, divisionItems (+19 more)
 
-### Community 59 - "poSplitter.ts"
+### Community 59 - "liquidityEngine.ts"
 Cohesion: 0.22
 Nodes (7): vitest, MAIN_CONTRACT, engineDirectory, FORBIDDEN_DEPENDENCIES, sourceFiles, expectMoney(), expectPercent()
 
 ### Community 60 - "bits-ui"
 Cohesion: 0.10
-Nodes (17): bits-ui, @lucide/svelte, { title, description, steps = [], tone = 'neutral', action }, {
+Nodes (18): bits-ui, @lucide/svelte, { title, description, steps = [], tone = 'neutral', action }, {
 		ref = $bindable(null),
 		children,
 		...restProps
@@ -502,20 +513,17 @@ Nodes (17): bits-ui, @lucide/svelte, { title, description, steps = [], tone = 'n
 		class: className,
 		ref = $bindable(null),
 		...restProps
-	} (+9 more)
+	} (+10 more)
 
-### Community 61 - "project"
-Cohesion: 0.12
-Nodes (14): contractBaseSchema, ContractInput, contractInputSchema, contractUpsertSchema, ContractValidationValue, projectBaseSchema, ProjectCreateInput, projectCreateSchema (+6 more)
+### Community 61 - "project.ts"
+Cohesion: 0.07
+Nodes (37): zod@^4.6.7, zod, ACTIVITY_ACTIONS, ActivityLogQueryInput, activityLogQuerySchema, isoDateSchema, CreateSnapshotInput, createSnapshotSchema (+29 more)
 
 ### Community 62 - "cn.ts"
 Cohesion: 0.10
-Nodes (18): cn(), {
+Nodes (18): cn(), { value = $bindable(''), name, id, disabled = false, required = false, error, onchange, children }, {
 		class: className,
-		children,
-		...restProps
-	}, {
-		class: className,
+		ref = $bindable(null),
 		children,
 		...restProps
 	}, {
@@ -550,28 +558,33 @@ Cohesion: 0.25
 Nodes (13): checkManifest(), formatBytes(), formatOutput(), fs, main(), parseFilename(), path, RULES (+5 more)
 
 ### Community 64 - "radius"
-Cohesion: 0.11
-Nodes (27): $type, $value, lg, sm, $type, $value, $type, $value (+19 more)
-
-### Community 66 - "common.ts"
-Cohesion: 0.13
-Nodes (15): CreateSnapshotInput, createSnapshotSchema, ProgressPlanEntryInput, progressPlanEntrySchema, ReopenPeriodInput, reopenPeriodSchema, SaveProgressPlansInput, saveProgressPlansSchema (+7 more)
+Cohesion: 0.19
+Nodes (14): $type, $value, $type, $value, $type, $value, primitive, radius (+6 more)
 
 ### Community 67 - "design tokens starter 5"
 Cohesion: 0.15
 Nodes (12): component, $type, $value, dark, semantic, $schema, $type, $value (+4 more)
 
-### Community 69 - "cip/generate.py"
-Cohesion: 0.18
-Nodes (7): build_cip_prompt(), check_logo_required(), generate_cip_set(), generate_with_nano_banana(), load_env(), load_logo_image(), main()
+### Community 69 - "Modal.svelte"
+Cohesion: 0.10
+Nodes (12): errorEntries, availableOptions, BillingPeriodOption, form, globalError, loading, {
+    open = $bindable(false),
+    projectId,
+    projectCode,
+    options,
+    mainContractName = '',
+    mainContractError = '',
+    onClose,
+    onSuccess,
+  }, periodText() (+4 more)
 
 ### Community 72 - "dependencies"
-Cohesion: 0.10
-Nodes (20): dependencies, bcryptjs@^3.0.3, bits-ui@^2.24.4, chart.js@^4.4.1, clsx@^2.1.1, date-fns@^4.4.0, decimal.js@^10.6.0, exceljs@^4.4.0 (+12 more)
+Cohesion: 0.11
+Nodes (19): dependencies, bcryptjs@^3.0.3, bits-ui@^2.24.4, chart.js@^4.4.1, clsx@^2.1.1, date-fns@^4.4.0, decimal.js@^10.6.0, @fontsource-variable/plus-jakarta-sans@^6.0.1 (+11 more)
 
 ### Community 73 - "devDependencies"
 Cohesion: 0.12
-Nodes (16): devDependencies, esbuild@^0.28.2, svelte@^5.63.1, svelte-check@^4.8.2, @sveltejs/kit@^3.7.0, tailwindcss@^4.3.5, tsx@^4.23.18, @types/node@^24.19.5 (+8 more)
+Nodes (18): devDependencies, esbuild@^0.28.2, svelte@^5.63.1, @sveltejs/adapter-node@^6.0.8, @sveltejs/kit@^3.7.0, @sveltejs/vite-plugin-svelte@^7.4.0, tailwindcss@^4.3.5, @tailwindcss/vite@^4.3.5 (+10 more)
 
 ### Community 74 - "package 3"
 Cohesion: 0.15
@@ -582,16 +595,12 @@ Cohesion: 0.15
 Nodes (12): $app/tsconfig, compilerOptions, allowJs, checkJs, moduleResolution, noUncheckedIndexedAccess, paths, strict (+4 more)
 
 ### Community 76 - "po/+page.svelte"
-Cohesion: 0.06
-Nodes (31): action, available, giroDueDate, giroNumber, globalError, loading, method, notes (+23 more)
+Cohesion: 0.09
+Nodes (18): action, available, giroDueDate, giroNumber, globalError, loading, method, notes (+10 more)
 
 ### Community 77 - "cip design"
 Cohesion: 0.17
 Nodes (12): BM25 Search Engine scripts/cip/core.py, CIP Brief via scripts/cip/search.py (--cip-brief, search deliverable/style/industry/mockup domains), CIP Design Reference (50+ deliverables, 20 styles, 20 industries), CIP Deliverable Categories (Core Identity, Stationery, Security/Access, Office, Apparel, Promotional, Vehicle, Digital, Product, Events), CIP Mockup Generation via scripts/cip/generate.py (Gemini Flash/Pro, --logo recommended image editing, --set full set), HTML Presentation Rendering via scripts/cip/render-html.py (hero, deliverable cards, base64 single-file, dark theme), CIP Base Prompt Structure (deliverable, brand, style, colors, typography, placement, materials, context, photorealistic 8k), CIP Mockup Prompt Engineering (+4 more)
-
-### Community 78 - "argparse"
-Cohesion: 0.12
-Nodes (8): generate_html(), get_deliverable_info(), get_image_base64(), main(), format_brief(), format_results(), main(), main()
 
 ### Community 79 - "embed tokens"
 Cohesion: 0.17
@@ -601,13 +610,13 @@ Nodes (8): args, fs, minimal, MINIMAL_TOKENS, path, projectRoot, tokensPath, wra
 Cohesion: 0.24
 Nodes (11): extensions, formatReport(), fs, getFiles(), main(), parseArgs(), path, patterns (+3 more)
 
-### Community 81 - "design tokens starter 6"
+### Community 81 - "card"
 Cohesion: 0.20
 Nodes (12): $type, $value, bg, bg, padding, shadow, card, bg (+4 more)
 
 ### Community 82 - "cashflow/+page.svelte"
-Cohesion: 0.13
-Nodes (14): canManageFinance, cashFlow, { data }, effectiveRole, pKey(), planValues, procurement, project (+6 more)
+Cohesion: 0.08
+Nodes (28): periodKey(), canManageFinance, cashFlow, closedPeriods, contractMonth(), contracts, { data }, effectiveRole (+20 more)
 
 ### Community 83 - "cip style guide"
 Cohesion: 0.18
@@ -621,25 +630,17 @@ Nodes (11): Design Routing Guide (when to use each design sub-skill), Multi-Skil
 Cohesion: 0.31
 Nodes (10): extractColorsFromTable(), extractCoreAttributes(), extractHexColors(), extractImageStyle(), extractTypography(), extractVoice(), fs, generatePromptAddition() (+2 more)
 
-### Community 86 - "csv"
-Cohesion: 0.05
-Nodes (8): _rows(), TestNativeDesktopStackFreshness, TestFixtureValidation, TestMetricMath, read_rows(), read_rows(), TestTextLayoutDataContracts, TestTextLayoutRetrieval
+### Community 87 - "PurchaseOrderDialog.svelte"
+Cohesion: 0.08
+Nodes (37): fieldErrorMap(), addTerm(), balance, Basis, basis, blocking, canEditMos, canManage (+29 more)
 
-### Community 87 - "authenticate.ts"
-Cohesion: 0.14
-Nodes (16): DEMO_ACCOUNTS, DemoAccount, findDemoAccountByRole(), resolveDemoPassword(), resolveSafeNextPath(), GENERIC_LOGIN_ERROR, login(), LoginInput (+8 more)
-
-### Community 88 - "server/index.ts"
-Cohesion: 0.17
-Nodes (12): AuthUser, DbClient, ConflictError, ForbiddenError, NotFoundError, AccessMode, AuthorizeOptions, canReadProject() (+4 more)
-
-### Community 89 - "read_rows"
-Cohesion: 0.15
-Nodes (4): _resolve_dial(), read_rows(), TestLandingAndStackContract, TestReasoningContract
+### Community 88 - "cip/generate.py"
+Cohesion: 0.19
+Nodes (7): build_cip_prompt(), check_logo_required(), generate_cip_set(), generate_with_nano_banana(), load_env(), load_logo_image(), main()
 
 ### Community 90 - "user"
-Cohesion: 0.17
-Nodes (11): isNonEmptyObject(), SYSTEM_ROLES, ChangePasswordInput, changePasswordSchema, optionalEmailSchema, passwordSchema, UserCreateInput, userCreateSchema (+3 more)
+Cohesion: 0.18
+Nodes (10): isNonEmptyObject(), ChangePasswordInput, changePasswordSchema, optionalEmailSchema, passwordSchema, UserCreateInput, userCreateSchema, userNameSchema (+2 more)
 
 ### Community 91 - "logo design"
 Cohesion: 0.20
@@ -653,33 +654,37 @@ Nodes (8): adjustBrightness(), { execFileSync }, extractColorsFromMarkdown(), fs
 Cohesion: 0.36
 Nodes (9): flattenTokens(), fs, generateCSS(), generateTailwind(), main(), parseArgs(), path, resolveReference() (+1 more)
 
-### Community 94 - "design tokens starter 7"
-Cohesion: 0.20
-Nodes (10): fg, font-size, hover-bg, button, $type, $value, $type, $value (+2 more)
+### Community 94 - "closing/+page.svelte"
+Cohesion: 0.06
+Nodes (37): { month = $bindable<number | ''>(''), year = $bindable<number | ''>(''), monthLabel, yearLabel, monthId, yearId, allowEmpty = false, disabled = false, years }, yearOptions, currencyExactFormatter, currencyFormatter, decimalFormatter, formatCurrencyExact(), formatDate(), formatDateTime() (+29 more)
 
 ### Community 95 - "design tokens starter 8"
 Cohesion: 0.20
 Nodes (10): fast, normal, slow, $type, $value, $type, $value, duration (+2 more)
 
-### Community 97 - "finance"
-Cohesion: 0.20
-Nodes (9): isoDateString, FINANCE_BILLING_FILTER_STATUSES, FINANCE_PO_FILTER_STATUSES, FINANCE_PO_METHOD_FILTERS, FINANCE_PO_VIEWS, FinanceBillingQueryInput, financeBillingQuerySchema, FinancePoQueryInput (+1 more)
+### Community 97 - "cashFlowService.ts"
+Cohesion: 0.14
+Nodes (24): formatIsoDate(), resolvePoCashOutView(), db, ValidationError, readJsonBody(), assertPeriodWithinProject(), CashFlowReconciliationDTO, computeProjectCashFlow() (+16 more)
 
 ### Community 98 - "slides copywriting formulas"
 Cohesion: 0.22
 Nodes (9): AIDA Formula (Attention-Interest-Desire-Action for CTAs and closing slides), Before-After-Bridge Formula (transformation/case-study slides) mapped slide-type to formula/emotion with headline patterns, Slides Copywriting Formulas (25 formulas for persuasive slide copy), FAB Formula (Features-Advantages-Benefits) plus Cost of Inaction urgency formula, PAS Formula (Problem-Agitate-Solution for problem/pain-point slides), AIDA Formula (slides reference copy), Copywriting Formulas (slides reference copy; 25 persuasive slide-copy formulas), FAB Formula (slides reference copy) (+1 more)
 
-### Community 99 - "dto.ts"
-Cohesion: 0.08
-Nodes (26): ContractBillingDTO, CashFlowContractMonthDTO, CashFlowItemPeriodDTO, CashFlowMonthDTO, PeriodSnapshotDTO, PeriodSnapshotSummaryDTO, PortfolioMonthDTO, PortfolioProjectSummaryDTO (+18 more)
+### Community 99 - "_palette_is_dark"
+Cohesion: 0.31
+Nodes (3): _palette_is_dark(), _relative_luminance(), TestLuminance
 
-### Community 100 - "_select_palette_for_mode"
-Cohesion: 0.22
-Nodes (4): _contrast_ratio(), _derive_dark_palette(), _select_palette_for_mode(), TestPaletteSelection
+### Community 100 - "cashInCalculator.ts"
+Cohesion: 0.17
+Nodes (20): calculateContractCashIn(), ensureMonth(), calculateContractCashInRealization(), calculateProgressAmountMonths(), calculateProgressCashInAmount(), calculateProgressDeltas(), ContractCashInMonth, ContractCashInRealizationMonth (+12 more)
 
 ### Community 101 - "svelte"
-Cohesion: 0.17
-Nodes (5): svelte, {
+Cohesion: 0.13
+Nodes (7): svelte, { title, description, action }, {
+		class: className,
+		children,
+		...restProps
+	}, {
 		class: className,
 		children,
 		...restProps
@@ -694,13 +699,13 @@ Nodes (5): svelte, {
 Cohesion: 0.25
 Nodes (8): Slide Animation Classes (fadeUp, countUp, scaleIn, staggered delays) and background-image treatment, Slide Base Structure (16:9 letterboxed container desktop, responsive breakpoints 768/480px, active-slide opacity/visibility, progress bar and nav controls), Chart.js Integration (line/bar/doughnut/radar, responsive, styled ticks/grid), Slide CSS Variables Reference (--color-primary/background/secondary, --primitive-gradient-primary, --typography-font-heading/body), HTML Slide Template, Chart.js Integration (slides reference copy), Slide CSS Variables Reference (slides reference copy), HTML Slide Template (slides reference copy)
 
-### Community 103 - "getPortfolioSummary"
-Cohesion: 0.27
-Nodes (7): getPortfolioSummary(), listProjects(), GET(), GET(), POST(), load(), load()
+### Community 103 - "services/index.ts"
+Cohesion: 0.14
+Nodes (13): requireRole(), collectProjectEntityIds(), listActivityLogs(), getPortfolioSummary(), listProjects(), load(), load(), GET() (+5 more)
 
-### Community 105 - "design tokens starter 9"
-Cohesion: 0.29
-Nodes (8): padding-x, input, $type, $value, focus-ring, padding-x, $type, $value
+### Community 105 - "read_rows"
+Cohesion: 0.17
+Nodes (3): read_rows(), TestLandingAndStackContract, TestReasoningContract
 
 ### Community 106 - "shadcn components"
 Cohesion: 0.25
@@ -722,13 +727,17 @@ Nodes (7): Social Art Direction Styles reused from Banner (minimalist, bold typo
 Cohesion: 0.29
 Nodes (7): Accessibility Patterns (Radix ARIA, keyboard navigation, screen-reader support and announcements, focus management, form validation accessibility), Visual Design Layer Canvas (museum-quality compositions, philosophy-driven, minimal text maximum visual impact), Component Layer shadcn/ui (pre-built accessible Radix primitives, copy-paste codebase-owned components, TypeScript-first, CLI install), Styling Layer Tailwind CSS (utility-first, build-time zero runtime, consistent tokens, dead-code elimination, responsive utilities, @theme customization), Theme and Dark Mode Customization (CSS variables, dark-mode setup, palettes, component variants, toggle) and responsive mobile-first breakpoints sm-md-lg-xl-2xl, UI Styling Skill (shadcn/ui on Radix UI + Tailwind CSS + canvas-based visual designs), UI Styling Utility Scripts (scripts/shadcn_add.py component installation, scripts/tailwind_config_gen.py config generation) and best practices (composition, utility-first, accessibility-first, tokens, automatic purging)
 
-### Community 115 - "procurement/+page.svelte"
-Cohesion: 0.08
-Nodes (15): { title, subtitle, actions, children, class: cls = '' }, budgetDialogOpen, budgetEditId, canEditMos, canManage, { data }, divColor, divisions (+7 more)
+### Community 115 - "tagihan/+page.svelte"
+Cohesion: 0.07
+Nodes (18): { title, subtitle, actions, children, class: cls = '' }, accent, iconBox, { label, value, hint, tone = 'default', icon, children }, { data }, dataset, errorMsg, exportExcel() (+10 more)
 
 ### Community 117 - "UI/UX Specification — F2M Schedule MOS & Cash Flow"
 Cohesion: 0.15
 Nodes (12): 10. Copywriting & Bahasa, 11. Responsif & Perilaku Khusus, 13. Prompt Siap Pakai untuk AI Agent di Project Lain, 14. Referensi Cepat Route & File, 15. Changelog, 1.1 Persona & Role Global, 1.2 Matriks Wewenang UI, 1. Konteks Produk (+4 more)
+
+### Community 118 - "button"
+Cohesion: 0.20
+Nodes (10): fg, font-size, hover-bg, button, $type, $value, $type, $value (+2 more)
 
 ### Community 119 - "RENCANA REWRITE SVELTEKIT"
 Cohesion: 0.29
@@ -754,28 +763,24 @@ Nodes (13): 6.1 `/login` — Halaman Masuk, 6.2 `/` — Portfolio Eksekutif (Das
 Cohesion: 0.33
 Nodes (5): Local Development Workflow (npm install, prisma generate/migrate/seed, dev/check/test/build), F2M Schedule MOS & Cash Flow — SvelteKit README, Phased Work Plan Fase 0-9 (scaffold -> engine -> DB -> server -> routes -> UI -> pages -> cron/export -> Docker -> verify), RENCANA REWRITE: F2M Schedule MOS & Cash Flow to SvelteKit, Target Stack (SvelteKit 3 + Svelte 5, Node 22, Tailwind 4, PostgreSQL 16 + Prisma 6.19.3, zod 4)
 
-### Community 127 - "primitive"
-Cohesion: 0.18
-Nodes (19): $type, $value, $type, $value, 500, 600, blue, green (+11 more)
-
 ### Community 128 - "7. Katalog Dialog & Alur Form"
 Cohesion: 0.17
 Nodes (12): 7.10 Password Sementara (TemporaryPasswordDialog), 7.11 Ganti Password (ChangePasswordButton/Dialog), 7.1 Tambah Proyek Baru (NewProjectDialog), 7.2 Tambah / Ubah Item Anggaran (BudgetItemDialog), 7.3 Tambah / Ubah PO + Termin (PurchaseOrderDialog), 7.4 Tambah / Ubah Kontrak (ContractDialog), 7.5 Tambah Anggota Proyek (MemberDialog), 7.6 Ajukan Tagihan (BillingSubmitDialog) (+4 more)
 
-### Community 129 - "design tokens starter 10"
-Cohesion: 0.60
-Nodes (5): $type, $value, border, border, border
+### Community 129 - "money.ts"
+Cohesion: 0.70
+Nodes (4): isNegativeMoney(), moneySub(), moneySum(), toDecimal()
 
-### Community 130 - "design tokens starter 11"
-Cohesion: 0.60
-Nodes (5): radius, radius, radius, $type, $value
+### Community 130 - "xl"
+Cohesion: 0.67
+Nodes (4): xl, xl, $type, $value
 
-### Community 131 - "procurementService.ts"
-Cohesion: 0.23
-Nodes (18): reconcileCashOut(), resolvePoCashOutView(), aggregateBudgetVsPo(), decimalToMoneyString(), omitKeys(), pickDefined(), PaymentTermDTO, budgetItemAggregate() (+10 more)
+### Community 131 - "po/export/+server.ts"
+Cohesion: 0.22
+Nodes (5): GET(), QUERY_KEYS, GET(), QUERY_KEYS, GET()
 
 ### Community 132 - "button.svelte"
-Cohesion: 0.14
+Cohesion: 0.15
 Nodes (11): tailwind-variants, AlertVariant, alertVariants, {
 		class: className,
 		variant = "default",
@@ -814,93 +819,81 @@ Nodes (8): {
 Cohesion: 0.14
 Nodes (13): aliases, components, hooks, lib, ui, utils, registry, $schema (+5 more)
 
-### Community 135 - "Period"
-Cohesion: 0.10
-Nodes (26): BillingRealizationMonthInput, BillingMatrixContractMonthInput, BillingMatrixEntryInput, BillingMatrixPeriodValue, ContractCashInConfig, ContractCashInMonth, ContractCashInRealizationMonth, ContractCashInRealizationResult (+18 more)
+### Community 135 - "decimal.js"
+Cohesion: 0.12
+Nodes (24): decimal.js, BillingRowLike, buildBillingPeriodOptions(), pct(), RealizationRowLike, toDecimal(), calculatePortfolioCashIn(), sum() (+16 more)
 
 ### Community 136 - "env stub"
 Cohesion: 0.40
 Nodes (4): AUTH_SECRET, AUTH_SESSION_TTL_HOURS, CRON_SECRET, DATABASE_URL
 
-### Community 137 - "design tokens starter 14"
+### Community 137 - "none"
 Cohesion: 0.67
-Nodes (4): padding-y, padding-y, $type, $value
+Nodes (4): $type, $value, none, none
 
-### Community 138 - "seed.js"
-Cohesion: 0.20
-Nodes (12): BCRYPT_COST, BUDGET_ITEMS, CONTRACTS, dateOnly(), DEMO_USERS, DIVISIONS, main(), optionalDateOnly() (+4 more)
+### Community 138 - "input"
+Cohesion: 0.29
+Nodes (8): padding-x, input, $type, $value, focus-ring, padding-x, $type, $value
 
 ### Community 139 - "package.json"
-Cohesion: 0.15
-Nodes (12): @fontsource-variable/jetbrains-mono@^6.0.1, @fontsource-variable/plus-jakarta-sans@^6.0.1, tw-animate-css@^1.5.0, name, prisma, seed, private, type (+4 more)
+Cohesion: 0.13
+Nodes (14): exceljs@^4.4.0, @fontsource-variable/jetbrains-mono@^6.0.1, tw-animate-css@^1.5.0, svelte-check@^4.8.2, name, prisma, seed, private (+6 more)
 
 ### Community 140 - "tailwind utilities"
 Cohesion: 0.50
 Nodes (4): Arbitrary Values (square-bracket syntax), Layout & Spacing Utilities (display, flex, grid, padding/margin scale), Tailwind CSS Utility Reference, Typography, Color, Border, Shadow & Sizing Utilities
 
+### Community 142 - "6.4 `/projects/[id]` — Workspace Proyek"
+Cohesion: 0.50
+Nodes (4): 6.4.1 Header Workspace, 6.4.2 Ringkasan Arah Proyek (ProjectDirectionSummary), 6.4.3 Tab Workspace, 6.4 `/projects/[id]` — Workspace Proyek
+
 ### Community 143 - "3. Design System"
 Cohesion: 0.33
 Nodes (6): 3.1 Token Warna, 3.2 Tipografi, 3.3 Spacing, Radius, Shadow, Border, 3.4 Breakpoint & Perilaku Responsif, 3.5 Motion, 3. Design System
 
-### Community 144 - "financeBilling.ts"
-Cohesion: 0.31
-Nodes (10): billingDisplayStatus(), compareFinanceBillingRows(), daysUntilDue(), FinanceBillingKpiSummary, FinanceBillingProjectSummary, isBillingOverdue(), parseDateOnly(), summarizeFinanceBilling() (+2 more)
+### Community 144 - "tagihan/+server.ts"
+Cohesion: 0.50
+Nodes (4): listFinanceBillings(), GET(), QUERY_KEYS, load()
 
-### Community 145 - "financeBillingExcelExporter.ts"
-Cohesion: 0.26
-Nodes (11): addKpiRow(), BILLING_COLUMNS, buildBillingSheet(), buildFinanceBillingExcelReport(), buildProjectSheet(), FinanceBillingExcelReport, PROJECT_COLUMNS, setupSheet() (+3 more)
+### Community 145 - "$type"
+Cohesion: 0.60
+Nodes (5): $type, $value, border, border, border
 
-### Community 146 - "billing.ts"
-Cohesion: 0.17
-Nodes (11): BILLING_METHODS, CONTRACT_BILLING_STATUSES, ContractBillingActionInput, contractBillingActionSchema, CreateContractBillingInput, createContractBillingSchema, DeleteContractBillingInput, deleteContractBillingSchema (+3 more)
+### Community 146 - "radius"
+Cohesion: 0.60
+Nodes (5): radius, radius, radius, $type, $value
 
-### Community 147 - "svelte"
+### Community 147 - "lg"
+Cohesion: 0.60
+Nodes (5): lg, $type, $value, lg, lg
+
+### Community 148 - "finance.ts"
 Cohesion: 0.20
-Nodes (4): {
-		class: className,
-		children,
-		...restProps
-	}, {
-		class: className,
-		ref = $bindable(null),
-		value = $bindable(),
-		...restProps
-	}, {
-		class: className,
-		sideOffset = 6,
-		side = "top",
-		portalProps,
-		children,
-		...restProps
-	}, {
-		delayDuration = 200,
-		children,
-		...restProps
-	}
+Nodes (9): isoDateString, FINANCE_BILLING_FILTER_STATUSES, FINANCE_PO_FILTER_STATUSES, FINANCE_PO_METHOD_FILTERS, FINANCE_PO_VIEWS, FinanceBillingQueryInput, financeBillingQuerySchema, FinancePoQueryInput (+1 more)
 
-### Community 149 - "design tokens starter 21"
-Cohesion: 0.67
-Nodes (3): destructive, $type, $value
+### Community 149 - "sm"
+Cohesion: 0.60
+Nodes (5): sm, sm, sm, $type, $value
 
-### Community 150 - "design tokens starter 22"
-Cohesion: 0.67
-Nodes (3): destructive-foreground, $type, $value
+### Community 150 - "po/+server.ts"
+Cohesion: 0.50
+Nodes (4): listFinancePurchaseOrders(), GET(), QUERY_KEYS, load()
 
-### Community 151 - "design tokens starter 23"
+### Community 151 - "padding-y"
 Cohesion: 0.67
-Nodes (3): muted, $type, $value
+Nodes (4): padding-y, padding-y, $type, $value
 
-### Community 152 - "design tokens starter 24"
+### Community 152 - "16"
 Cohesion: 0.67
-Nodes (3): primary-foreground, $type, $value
+Nodes (3): $type, $value, 16
 
 ### Community 153 - "design tokens starter 25"
 Cohesion: 0.67
 Nodes (3): ring, $type, $value
 
-### Community 154 - "design tokens starter 26"
+### Community 154 - "1"
 Cohesion: 0.67
-Nodes (3): secondary-foreground, $type, $value
+Nodes (3): $type, $value, 1
 
 ### Community 155 - "RENCANA REWRITE SVELTEKIT 3"
 Cohesion: 0.67
@@ -914,10 +907,6 @@ Nodes (3): Database Schema Source of Truth (copy prisma schema/migrations/seed v
 Cohesion: 0.40
 Nodes (5): 5.1 Layout, 5.2 AppHeader, 5.3 Sidebar, 5.4 NotificationBell, 5. App Shell & Navigasi
 
-### Community 158 - "buildProjectExcelReport"
-Cohesion: 0.22
-Nodes (6): buildProjectExcelReport(), GET(), QUERY_KEYS, GET(), QUERY_KEYS, GET()
-
 ### Community 167 - "4. Komponen UI (Spesifikasi)"
 Cohesion: 0.15
 Nodes (13): 4.10 Tabel & Matriks, 4.11 Grafik (Recharts), 4.12 Pola Loading & Refresh, 4.1 Button, 4.2 Badge & Status Badge, 4.3 Card, 4.4 KpiCard, 4.5 Alert, EmptyState, HelperBanner (+5 more)
@@ -930,33 +919,41 @@ Nodes (3): clamped, colors, { value, label, tone = 'default' }
 Cohesion: 0.50
 Nodes (4): 0.1 Urutan kerja wajib, 0.2 Prinsip adaptasi ke project lain, 0.3 Definition of Done UI (ringkas), 0. Cara Memakai Dokumen Ini (untuk AI Agent)
 
-### Community 202 - "6.4 `/projects/[id]` — Workspace Proyek"
-Cohesion: 0.50
-Nodes (4): 6.4.1 Header Workspace, 6.4.2 Ringkasan Arah Proyek (ProjectDirectionSummary), 6.4.3 Tab Workspace, 6.4 `/projects/[id]` — Workspace Proyek
+### Community 203 - "3"
+Cohesion: 0.67
+Nodes (3): $type, $value, 3
 
-### Community 203 - "vite.config.ts"
-Cohesion: 0.22
-Nodes (8): @sveltejs/adapter-node@^6.0.8, @sveltejs/vite-plugin-svelte@^7.4.0, @tailwindcss/vite@^4.3.5, vite@^8.4.6, @sveltejs/adapter-node, @sveltejs/vite-plugin-svelte, @tailwindcss/vite, vite
+### Community 204 - "8"
+Cohesion: 0.67
+Nodes (3): $type, $value, 8
 
-### Community 204 - "_palette_is_dark"
-Cohesion: 0.18
-Nodes (4): _palette_is_dark(), _relative_luminance(), TestEndToEndCoherence, TestLuminance
+### Community 205 - "destructive"
+Cohesion: 0.67
+Nodes (3): destructive, $type, $value
 
-### Community 205 - "activity.ts"
-Cohesion: 0.29
-Nodes (6): zod, ACTIVITY_ACTIONS, ActivityLogQueryInput, activityLogQuerySchema, isoDateSchema, idString
+### Community 206 - "destructive-foreground"
+Cohesion: 0.67
+Nodes (3): destructive-foreground, $type, $value
 
-### Community 206 - "split_values"
-Cohesion: 0.47
-Nodes (3): split_values(), style_identities(), TestStyleIdentityContract
+### Community 208 - "muted"
+Cohesion: 0.67
+Nodes (3): muted, $type, $value
 
-### Community 209 - "serializers.ts"
-Cohesion: 0.46
-Nodes (6): AuditDiff, buildAuditDiff(), asJsonValue(), isDecimalValue(), sanitizeAuditValue(), serializeRecord()
+### Community 209 - "primary-foreground"
+Cohesion: 0.67
+Nodes (3): primary-foreground, $type, $value
 
 ### Community 210 - "dropdown-menu-content.svelte"
-Cohesion: 0.29
-Nodes (3): {
+Cohesion: 0.19
+Nodes (5): {
+		class: className,
+		children,
+		...restProps
+	}, {
+		class: className,
+		children,
+		...restProps
+	}, {
 		class: className,
 		sideOffset = 4,
 		side = "bottom",
@@ -999,53 +996,49 @@ Nodes (3): {
 Cohesion: 0.40
 Nodes (3): svelte-sonner@^1.2.3, svelte-sonner, { ...restProps }
 
-### Community 213 - "decimal.js"
-Cohesion: 0.53
-Nodes (5): decimal.js, isNegativeMoney(), moneySub(), moneySum(), toDecimal()
-
-### Community 214 - "$type"
-Cohesion: 0.60
-Nodes (5): $type, $value, 700, 700, 700
-
-### Community 215 - "app.d.ts"
-Cohesion: 0.40
-Nodes (4): App, Error, Locals, PageData
-
-### Community 216 - "50"
+### Community 213 - "secondary-foreground"
 Cohesion: 0.67
-Nodes (4): $type, $value, 50, 50
+Nodes (3): secondary-foreground, $type, $value
 
-### Community 217 - "800"
-Cohesion: 0.67
-Nodes (4): $type, $value, 800, 800
+### Community 214 - "billing.ts"
+Cohesion: 0.17
+Nodes (11): BILLING_METHODS, CONTRACT_BILLING_STATUSES, ContractBillingActionInput, contractBillingActionSchema, CreateContractBillingInput, createContractBillingSchema, DeleteContractBillingInput, deleteContractBillingSchema (+3 more)
 
-### Community 218 - "white"
-Cohesion: 0.67
-Nodes (3): white, $type, $value
+### Community 215 - "userRules.ts"
+Cohesion: 0.50
+Nodes (3): AdminTransitionBlockReason, AdminTransitionDecision, AdminTransitionState
 
-### Community 219 - "12. Testing & Verifikasi QA"
+### Community 220 - "poSplitter.ts"
+Cohesion: 0.23
+Nodes (11): ZERO, aggregateBudgetVsPo(), aggregateSplitPoGroups(), assertNonNegativeMoney(), BudgetVsPoAggregate, BudgetVsPoInput, PoAllocation, resolveGroupPb() (+3 more)
+
+### Community 222 - "server/index.ts"
+Cohesion: 0.21
+Nodes (11): AppError, NotFoundError, ServiceUnavailableError, asJsonValue(), decimalToString(), isDecimalValue(), sanitizeAuditValue(), serializeRecord() (+3 more)
+
+### Community 225 - "12. Testing & Verifikasi QA"
 Cohesion: 0.67
 Nodes (3): 12.2 Manual checklist per halaman, 12.3 Cek dengan skill `ui-ux-pro-max`, 12. Testing & Verifikasi QA
 
 ## Knowledge Gaps
 - **164 isolated node(s):** `$app/tsconfig`, `Accessibility Patterns (Radix ARIA, keyboard navigation, screen-reader support and announcements, focus management, form validation accessibility)`, `Visual Design Layer Canvas (museum-quality compositions, philosophy-driven, minimal text maximum visual impact)`, `Component Layer shadcn/ui (pre-built accessible Radix primitives, copy-paste codebase-owned components, TypeScript-first, CLI install)`, `Styling Layer Tailwind CSS (utility-first, build-time zero runtime, consistent tokens, dead-code elimination, responsive utilities, @theme customization)` (+159 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1413 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **65 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1504 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **75 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `svelte` connect `svelte` to `AppShell.svelte`, `errorMessage`, `errorMessage`, `Button.svelte`, `billing/+page.svelte`, `billing/+page.svelte`, `PurchaseOrderDialog.svelte`, `bits-ui`, `cn.ts`, `devDependencies`, `po/+page.svelte`, `procurement/+page.svelte`, `button.svelte`, `sheet-content.svelte`, `package.json`, `svelte`, `Modal.svelte`, `dropdown-menu-content.svelte`, `tabs-content.svelte`?**
-  _High betweenness centrality (0.028) - this node is a cross-community bridge._
+- **Why does `decimal.js` connect `decimal.js` to `seed.js`, `Billing Reminder Service`, `billingService.ts`, `financeBillingService.ts`, `Finance PO Rows`, `Project Excel Exporter`, `Billing KPI Contracts`, `Billing Totals & Terms`, `projectDirectionSummary.ts`, `seed.ts`, `Cash Flow Chart Series`, `Period`, `paymentTermService.ts`, `liquidityEngine.ts`, `project.ts`, `dependencies`, `PurchaseOrderDialog.svelte`, `cashFlowService.ts`, `cashInCalculator.ts`, `money.ts`, `package.json`, `poSplitter.ts`, `server/index.ts`?**
+  _High betweenness centrality (0.031) - this node is a cross-community bridge._
 - **What connects `$app/tsconfig`, `Accessibility Patterns (Radix ARIA, keyboard navigation, screen-reader support and announcements, focus management, form validation accessibility)`, `Visual Design Layer Canvas (museum-quality compositions, philosophy-driven, minimal text maximum visual impact)` to the rest of the system?**
   _164 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `validate_data.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.05859969558599695 - nodes in this community are weakly interconnected._
-- **Why does `decimal.js` connect `decimal.js` to `cashFlowService.ts`, `Billing Reminder Service`, `paymentTermService.ts`, `NumericInput`, `Finance PO Rows`, `Project Excel Exporter`, `Billing KPI Contracts`, `Billing Totals & Terms`, `decimal.ts`, `seed.ts`, `Cash Flow Chart Series`, `roundMoney`, `poSplitter.ts`, `project`, `common.ts`, `dependencies`, `procurementService.ts`, `Period`, `seed.js`, `package.json`, `financeBilling.ts`, `billing.ts`, `serializers.ts`?**
-  _High betweenness centrality (0.028) - this node is a cross-community bridge._
-- **Should `shadcn/ui Component Installer` be split into smaller, more focused modules?**
+  _Cohesion score 0.06784260515603799 - nodes in this community are weakly interconnected._
+- **Why does `date-fns` connect `Billing KPI Contracts` to `seed.js`, `Billing Reminder Service`, `billingService.ts`, `financeBillingService.ts`, `Finance PO Rows`, `Project Excel Exporter`, `seed.ts`, `po/+page.svelte`, `dto.ts`, `project.ts`, `dependencies`, `closing/+page.svelte`, `cashFlowService.ts`, `decimal.js`, `package.json`, `server/index.ts`?**
+  _High betweenness centrality (0.025) - this node is a cross-community bridge._
+- **Should `.__init__` be split into smaller, more focused modules?**
   _Cohesion score 0.055152394775036286 - nodes in this community are weakly interconnected._
-- **Why does `date-fns` connect `cashFlowService.ts` to `Billing Reminder Service`, `paymentTermService.ts`, `Finance PO Rows`, `Project Excel Exporter`, `Billing KPI Contracts`, `seed.ts`, `roundMoney`, `activityService.ts`, `billing/+page.svelte`, `common.ts`, `dependencies`, `server/index.ts`, `seed.js`, `package.json`, `financeBilling.ts`, `financeBillingExcelExporter.ts`, `activity.ts`?**
-  _High betweenness centrality (0.022) - this node is a cross-community bridge._
-- **Should `Design Search BM25 Core` be split into smaller, more focused modules?**
-  _Cohesion score 0.05563093622795115 - nodes in this community are weakly interconnected._
+- **Why does `@prisma/client` connect `Auth Access Control` to `seed.js`, `Billing Reminder Service`, `billingService.ts`, `projectService.ts`, `financeBillingService.ts`, `Finance PO Rows`, `seed.ts`, `dto.ts`, `token`, `errors.ts`, `paymentTermService.ts`, `dependencies`, `package.json`, `userRules.ts`, `server/index.ts`?**
+  _High betweenness centrality (0.021) - this node is a cross-community bridge._
+- **Should `scripts/core.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.06829573934837092 - nodes in this community are weakly interconnected._

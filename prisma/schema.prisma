@@ -89,6 +89,8 @@ model User {
   passwordHash String
   role         SystemRole @default(PIC_PROYEK)
   isActive     Boolean    @default(true)
+  // Naikkan saat password diganti/direset untuk mencabut sesi lama (token membawa versi ini).
+  tokenVersion Int        @default(0)
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @updatedAt
 

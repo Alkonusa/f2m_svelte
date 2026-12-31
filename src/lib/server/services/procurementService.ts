@@ -39,12 +39,14 @@ import {
   buildReconciledPaymentTerms,
   reconcileCashOut,
   resolvePoCashOutView,
+  validateTermBalance,
 } from "../../core/engine";
 import {
   getClosedPeriodKeys,
   LOCKED_PERIOD_MESSAGE,
 } from "./periodLock";
 import {
+  canonicalizeTermLabels,
   isPaymentTermLocked,
   mapPaymentTermDto,
   type PaymentTermDTO,
@@ -146,6 +148,7 @@ type BudgetItemWithOrders = Prisma.MaterialBudgetItemGetPayload<{
 function buildPurchaseOrderDto(
   po: PurchaseOrderWithSchedules,
   budget: BudgetItemWithOrders,
+  closedPeriodKeys: ReadonlySet<string> = new Set(),
 ): PurchaseOrderDTO {
   const aggregate = aggregateBudgetVsPo({
     pbBudgetValue: budget.pbBudgetValue.toString(),
@@ -157,7 +160,7 @@ function buildPurchaseOrderDto(
 
   const paymentTerms = [...po.paymentTerms]
     .sort((left, right) => left.sortOrder - right.sortOrder)
-    .map(mapPaymentTermDto);
+    .map((term) => mapPaymentTermDto(term, isPaymentTermLocked(term, closedPeriodKeys)));
   const hasPaymentTerms = paymentTerms.length > 0;
 
   const effectiveRows = resolvePoCashOutView({
@@ -395,7 +398,8 @@ async function upsertPurchaseOrderInTransaction(
   let initialTerms: ReturnType<typeof buildReconciledPaymentTerms> = [];
 
   if (input.paymentTerms !== undefined && input.paymentTerms.length > 0) {
-    const normalized = input.paymentTerms.map((term, index) => ({
+    const canonicalTerms = canonicalizeTermLabels(input.paymentTerms);
+    const normalized = canonicalTerms.map((term, index) => ({
       ...term,
       sortOrder: term.sortOrder ?? index,
       status: "BELUM_BAYAR" as const,
@@ -405,6 +409,7 @@ async function upsertPurchaseOrderInTransaction(
     }));
 
     try {
+      validateTermBalance(merged.poValue, normalized);
       initialTerms = buildReconciledPaymentTerms(merged.poValue, normalized);
     } catch (error) {
       if (error instanceof RangeError) {
@@ -620,9 +625,25 @@ export async function upsertSplitPurchaseOrder(
     assertFieldPermissions(
       access.effectiveRole,
       "PurchaseOrderItem",
-      omitKeys(pickDefined(order), ["budgetItemId"]),
+      omitKeys(pickDefined(order), ["budgetItemId", "paymentTerms"]),
       "CREATE",
     );
+    for (const term of order.paymentTerms) {
+      assertFieldPermissions(
+        access.effectiveRole,
+        "PoPaymentTerm",
+        pickDefined({
+          label: term.label,
+          sortOrder: term.sortOrder,
+          percentage: term.percentage,
+          amount: term.amount,
+          plannedDate: term.plannedDate,
+          paymentMethod: term.paymentMethod,
+          notes: term.notes,
+        }),
+        "CREATE",
+      );
+    }
   }
 
   await withTransaction(async (tx) => {
@@ -631,7 +652,7 @@ export async function upsertSplitPurchaseOrder(
         userId,
         project: access.project,
         input: { ...order, budgetItemId: parsed.budgetItemId },
-        options: { allowCreate: true },
+        options: { allowCreate: true, requirePaymentTerms: true },
       });
     }
   });
@@ -740,6 +761,8 @@ export async function listProcurementMatrix(
     },
   });
 
+  const closedPeriodKeys = await getClosedPeriodKeys(projectId);
+
   const items: ProcurementBudgetItemDTO[] = budgets.map((budget) => ({
     id: budget.id,
     divisionId: budget.divisionId,
@@ -753,7 +776,7 @@ export async function listProcurementMatrix(
       budget.pnValue === null ? null : decimalToMoneyString(budget.pnValue),
     sortOrder: budget.sortOrder,
     purchaseOrders: budget.purchaseOrders.map((po) =>
-      buildPurchaseOrderDto(po, budget),
+      buildPurchaseOrderDto(po, budget, closedPeriodKeys),
     ),
     aggregate: budgetItemAggregate(budget),
   }));

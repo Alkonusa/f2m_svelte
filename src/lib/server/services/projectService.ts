@@ -289,6 +289,9 @@ export async function createProject(
         dpPaymentMonth: contract.dpPaymentMonth,
         signedDate: contract.signedDate,
         sortOrder: contract.sortOrder,
+        billingMethod: contract.billingMethod,
+        billingTopDays: contract.billingTopDays,
+        retentionPeriodMonths: contract.retentionPeriodMonths,
       }),
       "CREATE",
     );
@@ -364,6 +367,9 @@ export async function createProject(
           dpPaymentMonth: contract.dpPaymentMonth ?? null,
           signedDate: toDatabaseDate(contract.signedDate ?? null),
           sortOrder: contract.sortOrder ?? 0,
+          billingMethod: contract.billingMethod ?? 'PROGRES_BULANAN',
+          billingTopDays: contract.billingTopDays ?? 30,
+          retentionPeriodMonths: contract.retentionPeriodMonths ?? null,
         },
       });
 
@@ -728,6 +734,9 @@ export async function deleteContract(
 
   if (!contract) {
     throw new NotFoundError("Kontrak tidak ditemukan pada proyek ini.");
+  }
+  if (contract.type === "UTAMA") {
+    throw new ConflictError("Kontrak utama tidak dapat dihapus. Proyek wajib memiliki tepat satu kontrak utama; ubah isinya melalui edit kontrak.");
   }
 
   assertFieldPermissions(user.role, "Contract", {}, "DELETE");

@@ -19,13 +19,13 @@
   import MemberDialog from '$lib/components/dialogs/MemberDialog.svelte';
 
   let { data } = $props();
-  const project = data.project as Record<string, any>;
-  const effectiveRole = ((data as any).effectiveRole ?? (project as any).projectRole ?? (data as any).userRole) as string;
-  const canManage = effectiveRole === 'ADMIN';
-  const contracts = (project.contracts ?? []) as Array<Record<string, any>>;
-  const members = (project.members ?? []) as Array<Record<string, any>>;
-  const cashFlowStart = project.cashFlowStartYear && project.cashFlowStartMonth ? { year: project.cashFlowStartYear, month: project.cashFlowStartMonth } : null;
-  const cashFlowEnd = project.cashFlowEndYear && project.cashFlowEndMonth ? { year: project.cashFlowEndYear, month: project.cashFlowEndMonth } : null;
+  const project = $derived(data.project as Record<string, any>);
+  const effectiveRole = $derived(((data as any).effectiveRole ?? (project as any).projectRole ?? (data as any).userRole) as string);
+  const canManage = $derived(effectiveRole === 'ADMIN');
+  const contracts = $derived((project.contracts ?? []) as Array<Record<string, any>>);
+  const members = $derived((project.members ?? []) as Array<Record<string, any>>);
+  const cashFlowStart = $derived(project.cashFlowStartYear && project.cashFlowStartMonth ? { year: project.cashFlowStartYear, month: project.cashFlowStartMonth } : null);
+  const cashFlowEnd = $derived(project.cashFlowEndYear && project.cashFlowEndMonth ? { year: project.cashFlowEndYear, month: project.cashFlowEndMonth } : null);
 
   // state
   let identEdit = $state(false);
@@ -42,6 +42,21 @@
     cashFlowEndYear: cashFlowEnd?.year ?? '',
     cashFlowEndMonth: cashFlowEnd?.month ?? '',
   });
+  // Sinkronkan form dengan data proyek terbaru (mis. setelah invalidateAll) saat tidak sedang mengedit.
+  $effect(() => {
+    if (identEdit) return;
+    identForm = {
+      name: project.name ?? '',
+      status: project.status ?? 'PERENCANAAN',
+      location: project.location ?? '',
+      ownerName: project.ownerName ?? '',
+      startDate: project.startDate ?? '',
+      cashFlowStartYear: cashFlowStart?.year ?? '',
+      cashFlowStartMonth: cashFlowStart?.month ?? '',
+      cashFlowEndYear: cashFlowEnd?.year ?? '',
+      cashFlowEndMonth: cashFlowEnd?.month ?? '',
+    };
+  });
   let contractOpen = $state(false);
   let contractId: string | null = $state(null);
   let memberOpen = $state(false);
@@ -57,6 +72,7 @@
         body: JSON.stringify({ project: identForm }),
       });
       identEdit = false;
+      await invalidateAll();
       toast.success('Identitas proyek diperbarui.');
     } catch (err) {
       identError = 'Gagal menyimpan identitas. ' + errorMessage(err);
@@ -68,6 +84,7 @@
     if (!confirm(`Hapus kontrak "${name}" beserta rencana progresnya?`)) return;
     try {
       await apiRequest(`/api/projects/${project.id}/contracts/${id}`, { method: 'DELETE' });
+      await invalidateAll();
       toast.success('Kontrak dihapus.');
     } catch (err) { toast.error('Gagal menghapus kontrak. ' + errorMessage(err)); }
   }
@@ -75,6 +92,7 @@
     if (!confirm(`Keluarkan ${name} dari proyek ini?`)) return;
     try {
       await apiRequest(`/api/projects/${project.id}/members/${id}`, { method: 'DELETE' });
+      await invalidateAll();
       toast.success('Anggota dikeluarkan.');
     } catch (err) { toast.error('Gagal mengeluarkan anggota. ' + errorMessage(err)); }
   }

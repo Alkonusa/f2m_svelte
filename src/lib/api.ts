@@ -220,6 +220,26 @@ export function fieldErrorMessage(error: unknown, field: string): string | undef
   return messages?.[0];
 }
 
+/** Mengambil seluruh pesan field error zod (422) sebagai map `field → pesan pertama`. */
+export function fieldErrorMap(error: unknown): Record<string, string> {
+  if (!(error instanceof ApiClientError)) {
+    return {};
+  }
+
+  const details = error.details as { fieldErrors?: Record<string, string[]> } | undefined;
+  const result: Record<string, string> = {};
+
+  for (const [field, messages] of Object.entries(details?.fieldErrors ?? {})) {
+    const first = messages?.[0];
+
+    if (first) {
+      result[field] = first;
+    }
+  }
+
+  return result;
+}
+
 /** Ringkasan pesan error siap tampil di UI (selalu berbahasa Indonesia & tidak kosong). */
 export function errorMessage(error: unknown): string {
   if (error instanceof ApiClientError) {

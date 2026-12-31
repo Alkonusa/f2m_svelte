@@ -1,4 +1,3 @@
-import Decimal from 'decimal.js';
 import { z } from 'zod';
 
 import { idString, isoDateString, moneyString, optionalText, percentageString, periodMonthSchema, periodYearSchema } from './common';
@@ -7,7 +6,6 @@ export const BILLING_METHODS = ['PROGRES_BULANAN', 'TERMIN_MILESTONE'] as const;
 export const CONTRACT_BILLING_STATUSES = ['DRAFT', 'DIAJUKAN', 'LUNAS'] as const;
 
 export const createContractBillingSchema = z.object({
-  contractId: idString,
   periodYear: periodYearSchema,
   periodMonth: periodMonthSchema,
   invoiceNumber: z
@@ -17,19 +15,23 @@ export const createContractBillingSchema = z.object({
     .max(100, 'No. Invoice / BAPP maksimal 100 karakter.'),
   submittedDate: isoDateString,
   dueDate: isoDateString.nullish(),
-  amountNetto: moneyString('Nominal tagihan').refine(
-    (value) => new Decimal(value).gt(0),
-    'Nominal tagihan harus lebih dari 0.',
-  ),
-  billedProgressPct: percentageString('Persentase yang ditagih').nullish(),
   notes: optionalText(500, 'Catatan').nullish(),
-}).refine(
-  (input) => Math.abs(Number(input.submittedDate.slice(0, 4)) - input.periodYear) <= 1,
-  {
-    message: 'Tahun tanggal ajuan tagihan maksimal 1 tahun dari periode tagihan.',
-    path: ['submittedDate'],
-  },
-);
+}).superRefine((input, ctx) => {
+  if (Math.abs(Number(input.submittedDate.slice(0, 4)) - input.periodYear) > 1) {
+    ctx.addIssue({
+      code: 'custom',
+      message: 'Tahun tanggal ajuan tagihan maksimal 1 tahun dari periode tagihan.',
+      path: ['submittedDate'],
+    });
+  }
+  if (input.dueDate && input.dueDate < input.submittedDate) {
+    ctx.addIssue({
+      code: 'custom',
+      message: 'Jatuh tempo tidak boleh sebelum tanggal ajuan.',
+      path: ['dueDate'],
+    });
+  }
+});
 
 export type CreateContractBillingInput = z.infer<typeof createContractBillingSchema>;
 

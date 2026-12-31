@@ -14,10 +14,11 @@
   import { toast } from '$lib/components/ui/toast.svelte';
 
   let { data } = $props();
-  const result = data.result as Record<string, any>;
-  const logs = result.logs ?? [];
-  const pagination = result.pagination ?? { page: 1, pageSize: 50, total: 0, totalPages: 1 };
-  const filters = result.filters ?? { projects: [], users: [], roles: [], actions: [] };
+  let override = $state<Record<string, any> | null>(null);
+  const result = $derived(override ?? (data.result as Record<string, any>));
+  const logs = $derived(result.logs ?? []);
+  const pagination = $derived(result.pagination ?? { page: 1, pageSize: 50, total: 0, totalPages: 1 });
+  const filters = $derived(result.filters ?? { projects: [], users: [], roles: [], actions: [] });
 
   let filter = $state({ projectId: '', userId: '', role: '', action: '', dateFrom: '', dateTo: '', page: pagination.page, pageSize: pagination.pageSize });
   let loading = $state(false);
@@ -28,8 +29,7 @@
     const params = new URLSearchParams();
     Object.entries(filter).forEach(([k, v]) => { if (v !== '' && v !== undefined && v !== null) params.set(k, String(v)); });
     try {
-      const res = await apiRequest<typeof result>(`/api/admin/activity-logs?${params}`);
-      Object.assign(result, res);
+      override = await apiRequest<Record<string, any>>(`/api/admin/activity-logs?${params}`);
     } catch (err) { errorMsg = 'Gagal memuat activity log. ' + errorMessage(err); toast.error(errorMsg); }
     finally { loading = false; }
   }

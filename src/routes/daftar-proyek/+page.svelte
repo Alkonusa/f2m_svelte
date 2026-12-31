@@ -10,8 +10,8 @@
   import { invalidateAll } from '$app/navigation';
 
   let { data } = $props();
-  const projects = data.projects as Array<Record<string, any>>;
-  const isAdmin = data.userRole === 'ADMIN';
+  const projects = $derived(data.projects as Array<Record<string, any>>);
+  const isAdmin = $derived(data.userRole === 'ADMIN');
   let newOpen = $state(false);
   const neg = (v: string | undefined | null) => Number(v ?? 0) < 0;
 </script>

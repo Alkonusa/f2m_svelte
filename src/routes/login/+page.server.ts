@@ -1,6 +1,7 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { dev } from '$app/env';
 import { login } from '$lib/server/auth/authenticate';
+import { resolveSessionTtlSeconds } from '$lib/server/auth/token';
 import { loginSchema } from '$lib/server/validation';
 import { resolveSafeNextPath } from '$lib/navigation';
 import { findDemoAccountByRole, resolveDemoPassword } from '$lib/demo-accounts';
@@ -9,6 +10,7 @@ import type { Actions, PageServerLoad } from './$types';
 export const load: PageServerLoad = async ({ url }) => ({
   next: resolveSafeNextPath(url.searchParams.get('next')),
   showDemo: dev,
+  sessionTtlHours: Math.round(resolveSessionTtlSeconds() / 3600),
 });
 
 export const actions: Actions = {

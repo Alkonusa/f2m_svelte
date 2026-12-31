@@ -11,21 +11,22 @@
   import NewProjectDialog from '$lib/components/dialogs/NewProjectDialog.svelte';
   import { formatCurrency, formatDate, periodLabel } from '$lib/format';
   import type { PortfolioSummaryDTO } from '$lib/dto';
-  import TrendingDownIcon from '@lucide/svelte/icons/trending-down';
-  import TrendingUpIcon from '@lucide/svelte/icons/trending-up';
-  import WalletIcon from '@lucide/svelte/icons/wallet';
-  import FileTextIcon from '@lucide/svelte/icons/file-text';
+  import { TrendingDown as TrendingDownIcon } from '@lucide/svelte';
+  import { TrendingUp as TrendingUpIcon } from '@lucide/svelte';
+  import { Wallet as WalletIcon } from '@lucide/svelte';
+  import { FileText as FileTextIcon } from '@lucide/svelte';
 
   let { data } = $props();
-  const portfolio = data.portfolio as PortfolioSummaryDTO;
-  const totals = portfolio.totals;
-  const months = portfolio.months ?? [];
-  const isAdmin = data.user?.role === 'ADMIN';
+  const portfolio = $derived(data.portfolio as PortfolioSummaryDTO);
+  const totals = $derived(portfolio.totals);
+  const months = $derived(portfolio.months ?? []);
+  const isAdmin = $derived(data.user?.role === 'ADMIN');
   let newOpen = $state(false);
-  const first = months[0]; const last = months[months.length - 1];
+  const first = $derived(months[0]);
+  const last = $derived(months[months.length - 1]);
   const currencyCells = (v: string | undefined) => formatCurrency(v ?? '0');
   const isNeg = (v: string | undefined) => Number(v ?? 0) < 0;
-  const rows = [
+  const columns = $derived([
               { label: 'Cash In Rencana', tone: 'text-emerald-700', get: (m: typeof months[number]) => m.totalCashIn, total: totals.totalCashIn },
               { label: 'Cash In Realisasi', tone: 'text-emerald-700', get: (m: typeof months[number]) => m.cashInRealized, total: totals.totalCashInRealized },
               { label: 'Cash Out Rencana', tone: 'text-rose-700', get: (m: typeof months[number]) => m.cashOutPlanned, total: totals.totalCashOutPlanned },
@@ -33,7 +34,7 @@
               { label: 'Net Cash Flow (Proyeksi)', tone: '', get: (m: typeof months[number]) => m.nettCashFlow, total: undefined },
               { label: 'Saldo Kumulatif Proyeksi', tone: 'font-semibold', get: (m: typeof months[number]) => m.cumulativeCashBalance, total: totals.closingCashBalance },
               { label: 'Saldo Realisasi', tone: 'font-semibold', get: (m: typeof months[number]) => m.cumulativeCashBalanceRealized, total: totals.closingCashBalanceRealized },
-            ] as Array<{label: string; tone: string; get: (m: typeof months[number]) => string; total?: string}>;
+            ]);
 </script>
 
 <svelte:head><title>Portfolio Executive Dashboard | F2M</title></svelte:head>
@@ -98,28 +99,63 @@
     {#if months.length === 0}
       <EmptyState title="Belum ada data arus kas" description="Belum ada data arus kas untuk ditampilkan. Lengkapi kontrak dan jadwal pembayaran pada workspace proyek." />
     {:else}
-      <div class="matrix-scroll max-h-[560px]">
-        <table class="w-full min-w-[760px] text-left text-sm">
+      <!-- Desktop: bulan sebagai baris (ke bawah), komponen sebagai kolom -->
+      <div class="hidden max-h-[560px] overflow-y-auto lg:block">
+        <table class="w-full table-fixed text-left text-sm">
           <caption class="sr-only">Matriks arus kas portofolio per bulan</caption>
-          <thead>
+          <thead class="sticky top-0 z-20">
             <tr class="border-b border-slate-200 bg-slate-100 text-xs font-bold uppercase tracking-wide text-slate-700">
-              <th scope="col" class="sticky-col px-3 py-2">Komponen / Periode</th>
-              {#each months as m (m.periodYear + '-' + m.periodMonth)}<th scope="col" class="px-3 py-2 text-right">{periodLabel(m.periodYear, m.periodMonth)}</th>{/each}
-              <th scope="col" class="px-3 py-2 text-right">Total</th>
+              <th scope="col" class="w-[12%] px-3 py-2">Periode</th>
+              {#each columns as col (col.label)}<th scope="col" class="px-3 py-2 text-right align-top">{col.label}</th>{/each}
             </tr>
           </thead>
           <tbody class="[&_td]:px-3 [&_td]:py-2">
-            {#each rows as row (row.label)}
+            {#each months as m (m.periodYear + '-' + m.periodMonth)}
               <tr class="border-b border-slate-50 odd:bg-white even:bg-slate-50/60 hover:bg-indigo-50/40">
-                <th scope="row" class="sticky-col px-3 py-2 text-left font-medium text-slate-700">{row.label}</th>
-                {#each months as m (m.periodYear + '-' + m.periodMonth + row.label)}
-                  <td class="num text-right {row.tone} {isNeg(row.get(m)) ? 'deficit-cell' : ''}">{Number(row.get(m)) === 0 ? '—' : currencyCells(row.get(m))}</td>
+                <th scope="row" class="px-3 py-2 text-left font-medium whitespace-nowrap text-slate-700">{periodLabel(m.periodYear, m.periodMonth)}</th>
+                {#each columns as col (col.label)}
+                  <td class="num text-right break-words {col.tone} {isNeg(col.get(m)) ? 'deficit-cell' : ''}">{Number(col.get(m)) === 0 ? '—' : currencyCells(col.get(m))}</td>
                 {/each}
-                <td class="num text-right font-semibold text-slate-900">{row.total ? currencyCells(row.total) : '—'}</td>
               </tr>
             {/each}
           </tbody>
+          <tfoot class="[&_td]:px-3 [&_td]:py-2">
+            <tr class="border-t-2 border-slate-200 bg-slate-100 font-semibold text-slate-900">
+              <th scope="row" class="px-3 py-2 text-left">Total</th>
+              {#each columns as col (col.label)}
+                <td class="num text-right break-words {col.tone} {isNeg(col.total) ? 'deficit-cell' : ''}">{col.total ? currencyCells(col.total) : '—'}</td>
+              {/each}
+            </tr>
+          </tfoot>
         </table>
+      </div>
+
+      <!-- Mobile/tablet: satu blok per bulan, tersusun ke bawah -->
+      <div class="space-y-3 lg:hidden">
+        {#each months as m (m.periodYear + '-' + m.periodMonth)}
+          <section class="rounded-lg border border-slate-200 bg-white px-3 py-2" aria-label={periodLabel(m.periodYear, m.periodMonth)}>
+            <h3 class="border-b border-slate-100 pb-1.5 text-sm font-semibold text-slate-900">{periodLabel(m.periodYear, m.periodMonth)}</h3>
+            <dl class="divide-y divide-slate-50">
+              {#each columns as col (col.label)}
+                <div class="flex items-baseline justify-between gap-3 py-1.5">
+                  <dt class="text-xs font-medium text-slate-600">{col.label}</dt>
+                  <dd class="num text-right text-sm break-words {col.tone} {isNeg(col.get(m)) ? 'deficit-cell px-1' : ''}">{Number(col.get(m)) === 0 ? '—' : currencyCells(col.get(m))}</dd>
+                </div>
+              {/each}
+            </dl>
+          </section>
+        {/each}
+        <section class="rounded-lg border border-slate-200 bg-slate-100 px-3 py-2" aria-label="Total">
+          <h3 class="border-b border-slate-200 pb-1.5 text-sm font-semibold text-slate-900">Total</h3>
+          <dl class="divide-y divide-slate-200/70">
+            {#each columns as col (col.label)}
+              <div class="flex items-baseline justify-between gap-3 py-1.5">
+                <dt class="text-xs font-medium text-slate-600">{col.label}</dt>
+                <dd class="num text-right text-sm font-semibold break-words text-slate-900 {col.tone} {isNeg(col.total) ? 'deficit-cell px-1' : ''}">{col.total ? currencyCells(col.total) : '—'}</dd>
+              </div>
+            {/each}
+          </dl>
+        </section>
       </div>
       <p class="mt-2 text-xs text-slate-500">Sel defisit ditandai merah. Tanggal acuan data: {formatDate(portfolio.generatedAt?.slice(0, 10))}.</p>
     {/if}

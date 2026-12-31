@@ -12,18 +12,19 @@
   import { formatCurrency, formatDate, formatPercent } from '$lib/format';
   import { apiRequest, errorMessage } from '$lib/api';
   import { toast } from '$lib/components/ui/toast.svelte';
-  import ReceiptTextIcon from '@lucide/svelte/icons/receipt-text';
-  import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
-  import HourglassIcon from '@lucide/svelte/icons/hourglass';
-  import TriangleAlertIcon from '@lucide/svelte/icons/triangle-alert';
+  import { ReceiptText as ReceiptTextIcon } from '@lucide/svelte';
+  import { CircleCheck as CircleCheckIcon } from '@lucide/svelte';
+  import { Hourglass as HourglassIcon } from '@lucide/svelte';
+  import { TriangleAlert as TriangleAlertIcon } from '@lucide/svelte';
   import { FINANCE_BILLING_STATUS_LABELS } from '$lib/roles';
 
   let { data } = $props();
-  const dataset = data.data as Record<string, any>;
-  const rows = dataset.rows ?? [];
-  const kpis = dataset.kpis ?? {};
-  const filters = dataset.filters ?? { projects: [], statuses: [] };
-  const today = dataset.today ?? new Date().toISOString().slice(0, 10);
+  let override = $state<Record<string, any> | null>(null);
+  const dataset = $derived(override ?? (data.data as Record<string, any>));
+  const rows = $derived(dataset.rows ?? []);
+  const kpis = $derived(dataset.kpis ?? {});
+  const filters = $derived(dataset.filters ?? { projects: [], statuses: [] });
+  const today = $derived(dataset.today ?? new Date().toISOString().slice(0, 10));
 
   let filter = $state({ q: '', projectId: '', status: 'SEMUA', dateFrom: '', dateTo: '', page: 1, pageSize: 25 });
   let loading = $state(false);
@@ -36,8 +37,7 @@
     const params = new URLSearchParams();
     Object.entries(filter).forEach(([k, v]) => { if (v !== '' && v !== undefined && v !== null) params.set(k, String(v)); });
     try {
-      const res = await apiRequest<typeof dataset>(`/api/finance/tagihan?${params}`);
-      Object.assign(dataset, res);
+      override = await apiRequest<Record<string, any>>(`/api/finance/tagihan?${params}`);
     } catch (err) { errorMsg = 'Gagal memuat daftar tagihan. ' + errorMessage(err); toast.error(errorMsg); }
     finally { loading = false; }
   }

@@ -16,10 +16,12 @@
   import { formatDateTime } from '$lib/format';
 
   let { data } = $props();
-  const users = data.users as Array<Record<string, any>>;
+  const users = $derived(data.users as Array<Record<string, any>>);
 
   let dialogOpen = $state(false);
-  let dialogMode: 'create' | 'edit' = 'create';
+  let dialogMode = $state<'create' | 'edit'>('create');
+  let tempPassword = $state('');
+  let tempPasswordUser = $state('');
   let editUser: Record<string, any> | null = $state(null);
   let loading = $state(false);
   let errorMsg = $state('');
@@ -80,8 +82,8 @@
                 <td class="text-right">
                   <div class="flex justify-end gap-1.5">
                     <Button variant="outline" size="sm" onclick={() => openEdit(u)}>Ubah</Button>
-                    <Button variant="outline" size="sm" onclick={async () => { try { await apiRequest(`/api/admin/users/${u.id}/reset-password`, { method: 'POST' }); await invalidateAll(); toast.success('Password direset. Password sementara akan ditampilkan.'); } catch (e) { toast.error('Gagal reset password. ' + errorMessage(e)); } }}>Reset Password</Button>
-                    <Button variant="ghost" size="sm" class="text-rose-600 hover:bg-rose-50" onclick={async () => { if (!confirm('Hapus pengguna ini?')) return; try { await apiRequest(`/api/admin/users/${u.id}`, { method: 'DELETE' }); await invalidateAll(); toast.success('Pengguna dihapus.'); } catch (e) { toast.error('Gagal menghapus pengguna. ' + errorMessage(e)); } }}>Hapus</Button>
+                    <Button variant="outline" size="sm" onclick={async () => { try { const res = await apiRequest<{ temporaryPassword: string; user: { username: string } }>(`/api/admin/users/${u.id}/reset-password`, { method: 'POST' }); tempPassword = res.temporaryPassword; tempPasswordUser = res.user.username; await invalidateAll(); } catch (e) { toast.error('Gagal reset password. ' + errorMessage(e)); } }}>Reset Password</Button>
+                    <Button variant="ghost" size="sm" class="text-rose-600 hover:bg-rose-50" onclick={async () => { if (!confirm(`Nonaktifkan pengguna "${u.username}"? Akun tidak dapat login lagi (soft-delete).`)) return; try { await apiRequest(`/api/admin/users/${u.id}`, { method: 'DELETE' }); await invalidateAll(); toast.success('Pengguna dinonaktifkan.'); } catch (e) { toast.error('Gagal menonaktifkan pengguna. ' + errorMessage(e)); } }}>Hapus</Button>
                   </div>
                 </td>
               </tr>
@@ -92,6 +94,18 @@
     {/if}
   </Card>
 </div>
+
+{#if tempPassword}
+  <div class="mb-4 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900" role="alert">
+    <p class="font-semibold">Password sementara untuk {tempPasswordUser} (sekali tampil):</p>
+    <div class="mt-2 flex flex-wrap items-center gap-2">
+      <code class="rounded bg-white px-3 py-1.5 font-mono text-base ring-1 ring-amber-200">{tempPassword}</code>
+      <Button variant="outline" size="sm" onclick={async () => { try { await navigator.clipboard.writeText(tempPassword); toast.success('Password disalin.'); } catch { toast.error('Gagal menyalin password.'); } }}>Salin</Button>
+      <Button variant="ghost" size="sm" onclick={() => (tempPassword = '')}>Tutup</Button>
+    </div>
+    <p class="mt-2 text-xs">Berikan password ini secara aman kepada pengguna. Password tidak disimpan di database dalam bentuk teks dan tidak akan ditampilkan lagi.</p>
+  </div>
+{/if}
 
 <Modal bind:open={dialogOpen} title={dialogMode === 'create' ? 'Tambah Anggota' : 'Ubah Anggota'} description={dialogMode === 'create' ? 'Anggota baru akan dapat login dan diberi tugas proyek.' : 'Perbarui detail akun pengguna.'} size="md" busy={loading}>
   <form id="form-user" onsubmit={submit} class="space-y-3">

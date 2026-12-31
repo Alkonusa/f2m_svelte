@@ -24,6 +24,40 @@ export type PoPaymentTermStatus = (typeof PO_PAYMENT_TERM_STATUSES)[number];
 
 export type LegacyPaymentType = 'DP' | 'PELUNASAN';
 
+/**
+ * Jenis termin pembayaran (berbeda dari metode pembayaran TRANSFER/GIRO/CASH).
+ * `TERMIN` dinomori otomatis (Termin 1, Termin 2, ...); `LAINNYA` memakai label bebas.
+ */
+export type PoTermKind = 'DP' | 'PELUNASAN' | 'TERMIN' | 'LAINNYA';
+export const PO_TERM_KINDS: readonly PoTermKind[] = ['DP', 'PELUNASAN', 'TERMIN', 'LAINNYA'];
+
+/** Turunkan jenis termin dari label kanonik lama (kompatibilitas data tersimpan). */
+export function termKindFromLabel(label: string): PoTermKind {
+  const normalized = label.trim();
+  if (/^dp$/i.test(normalized)) return 'DP';
+  if (/^pelunasan/i.test(normalized)) return 'PELUNASAN';
+  if (/^termin\s+\d+$/i.test(normalized)) return 'TERMIN';
+  return 'LAINNYA';
+}
+
+/** Label kanonik dari jenis termin. `sequence` hanya dipakai untuk `TERMIN`. */
+export function canonicalTermLabel(
+  kind: PoTermKind,
+  sequence: number,
+  customLabel?: string | null,
+): string {
+  switch (kind) {
+    case 'DP':
+      return 'DP';
+    case 'PELUNASAN':
+      return 'Pelunasan';
+    case 'TERMIN':
+      return `Termin ${Math.max(1, sequence || 1)}`;
+    case 'LAINNYA':
+      return (customLabel ?? '').trim();
+  }
+}
+
 export interface PaymentTermCalcInput {
   id?: string | null;
   label: string;
@@ -161,6 +195,44 @@ export function buildReconciledPaymentTerms(
   terms: readonly PaymentTermCalcInput[],
 ): ResolvedPaymentTerm[] {
   return reconcilePaymentTerms(poValue, resolvePaymentTerms(poValue, terms)).terms;
+}
+
+/**
+ * Validasi keseimbangan termin TANPA penyesuaian diam-diam:
+ * - Semua termin wajib memakai basis yang sama (semua persentase atau semua nominal).
+ * - Mode persentase: total wajib tepat 100%.
+ * - Mode nominal: total nominal wajib tepat sama dengan nilai PO.
+ * Selisih pembulatan sen pada mode persentase diserahkan ke `buildReconciledPaymentTerms`.
+ * Melempar `RangeError` dengan pesan yang dapat ditampilkan ke pengguna.
+ */
+export function validateTermBalance(poValue: NumericInput, terms: readonly PaymentTermCalcInput[]): 'pct' | 'amt' {
+  if (terms.length === 0) throw new RangeError('PO wajib memiliki minimal satu termin pembayaran.');
+
+  const hasPct = terms.some((t) => optionalDecimal(t.percentage) !== null);
+  const hasAmt = terms.some((t) => optionalDecimal(t.amount) !== null);
+  if (hasPct && hasAmt) {
+    throw new RangeError('Semua termin dalam satu PO harus memakai basis yang sama: semua persentase atau semua nominal.');
+  }
+  if (!hasPct && !hasAmt) {
+    throw new RangeError('Setiap termin wajib memiliki persentase atau nominal.');
+  }
+
+  if (hasPct) {
+    const totalPct = terms.reduce((sum, t) => sum.plus(toDecimal(t.percentage ?? 0)), ZERO);
+    if (totalPct.minus(100).abs().gt(new Decimal('0.0001'))) {
+      throw new RangeError(`Total persentase termin harus tepat 100% (saat ini ${totalPct.toFixed(2)}%).`);
+    }
+    return 'pct';
+  }
+
+  const base = toDecimal(poValue, 'poValue');
+  const totalAmt = terms.reduce((sum, t) => sum.plus(roundMoney(t.amount ?? 0)), ZERO);
+  if (!totalAmt.minus(base).isZero()) {
+    throw new RangeError(
+      `Total nominal termin harus sama dengan Nilai PO (selisih ${roundMoney(base.minus(totalAmt)).toFixed(2)}).`,
+    );
+  }
+  return 'amt';
 }
 
 export interface EffectiveDateCarrier {

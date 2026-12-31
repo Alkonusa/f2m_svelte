@@ -45,12 +45,14 @@ const DEMO_USERS: readonly DemoUser[] = [
   { username: 'keuangan', email: 'keuangan@f2m.co.id', name: 'Staf Keuangan', role: 'KEUANGAN' },
 ];
 
+// Harus sama dengan STANDARD_DIVISIONS di projectService.ts agar proyek demo
+// dan proyek baru memiliki struktur divisi yang identik.
 const DIVISIONS = [
-  { code: 'A', name: 'PEKERJAAN PERSIAPAN', sortOrder: 1 },
-  { code: 'B', name: 'PEKERJAAN SIPIL & STRUKTUR', sortOrder: 2 },
-  { code: 'C', name: 'PEKERJAAN ARSITEKTUR', sortOrder: 3 },
-  { code: 'D', name: 'PEKERJAAN MEP', sortOrder: 4 },
-  { code: 'E', name: 'PEKERJAAN LUAR & PENUNJANG', sortOrder: 5 },
+  { code: 'A', name: 'PEKERJAAN HVAC', sortOrder: 1 },
+  { code: 'B', name: 'PEKERJAAN MEKANIKAL', sortOrder: 2 },
+  { code: 'C', name: 'PEKERJAAN ELEKTRIKAL', sortOrder: 3 },
+  { code: 'D', name: 'PEKERJAAN ELEKTRONIK', sortOrder: 4 },
+  { code: 'E', name: 'PEKERJAAN LAIN-LAIN', sortOrder: 5 },
 ] as const;
 
 interface SeedContract {
@@ -461,7 +463,17 @@ async function main(): Promise<void> {
         });
       }
 
-      // 6. Bersihkan PO, jadwal, dan progres milik proyek sampel agar seed deterministik
+      // 6. Bersihkan seluruh turunan proyek sampel agar seed deterministik;
+      // snapshot/reopen lama tidak boleh mengunci periode setelah re-seed.
+      await tx.notification.deleteMany({ where: { projectId: project.id } });
+      await tx.periodSnapshot.deleteMany({ where: { projectId: project.id } });
+      await tx.periodReopen.deleteMany({ where: { projectId: project.id } });
+      await tx.contractBilling.deleteMany({
+        where: { contract: { projectId: project.id } },
+      });
+      await tx.monthlyProgressRealization.deleteMany({
+        where: { contract: { projectId: project.id } },
+      });
       await tx.purchaseOrderItem.deleteMany({
         where: { budgetItem: { projectId: project.id } },
       });

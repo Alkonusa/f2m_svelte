@@ -75,6 +75,6 @@
         </div>
       {/if}
     </section>
-    <p class="mt-4 text-center text-xs text-slate-500">Sesi berlaku 8 jam dan berakhir otomatis. Hubungi admin bila akses bermasalah.</p>
+    <p class="mt-4 text-center text-xs text-slate-500">Sesi berlaku {data.sessionTtlHours} jam dan berakhir otomatis. Hubungi admin bila akses bermasalah.</p>
   </div>
 </main>

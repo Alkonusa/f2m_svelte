@@ -11,6 +11,31 @@ import {
 
 export const PO_PAYMENT_METHOD_VALUES = ['TRANSFER', 'GIRO', 'CASH'] as const;
 export const PO_PAYMENT_TERM_STATUS_VALUES = ['BELUM_BAYAR', 'GIRO_BEREDAR', 'LUNAS'] as const;
+/** Jenis termin (bukan metode pembayaran): DP/Pelunasan maksimal satu per PO, Termin dinomori otomatis. */
+export const PO_TERM_KIND_VALUES = ['DP', 'PELUNASAN', 'TERMIN', 'LAINNYA'] as const;
+
+/** Validasi keunikan jenis DP/Pelunasan lintas array termin; mengisi issue berpath jelas. */
+export function assertTermKindUniqueness(
+  terms: readonly { termKind?: string | null; label?: string | null }[],
+  ctx: { addIssue: (issue: { code: 'custom'; message: string; path: (string | number)[] }) => void },
+  pathPrefix: readonly (string | number)[] = [],
+): void {
+  const seen = new Map<string, number>();
+  terms.forEach((term, index) => {
+    const kind = term.termKind ?? null;
+    if (kind === 'DP' || kind === 'PELUNASAN') {
+      if (seen.has(kind)) {
+        ctx.addIssue({
+          code: 'custom',
+          message: kind === 'DP' ? 'Jenis DP hanya boleh satu kali dalam satu PO.' : 'Jenis Pelunasan hanya boleh satu kali dalam satu PO.',
+          path: [...pathPrefix, index, 'termKind'],
+        });
+      } else {
+        seen.set(kind, index);
+      }
+    }
+  });
+}
 
 export const paymentTermInputSchema = z
   .object({
@@ -21,6 +46,8 @@ export const paymentTermInputSchema = z
       .min(1, 'Label termin wajib diisi.')
       .max(80, 'Label termin maksimal 80 karakter.'),
     sortOrder: z.number().int('Urutan harus bilangan bulat.').min(0).max(1000).optional(),
+    /** Jenis termin; bila kosong diturunkan dari label kanonik oleh server. */
+    termKind: z.enum(PO_TERM_KIND_VALUES).nullish(),
     percentage: percentageString('Persentase termin').nullish(),
     amount: moneyString('Nominal termin').nullish(),
     plannedDate: isoDateString.nullish(),
@@ -111,16 +138,30 @@ export const purchaseOrderUpsertSchema = purchaseOrderBaseSchema
       value.id !== undefined ||
       (value.budgetItemId !== undefined && value.poValue !== undefined),
     'Item anggaran dan Nilai PO wajib diisi untuk PO baru.',
-  );
+  )
+  .superRefine((value, ctx) => {
+    if (value.paymentTerms) assertTermKindUniqueness(value.paymentTerms, ctx, ['paymentTerms']);
+  });
 
 export type PurchaseOrderUpsertInput = z.infer<typeof purchaseOrderUpsertSchema>;
 
 export const splitPurchaseOrderSchema = z.object({
   budgetItemId: idString,
   purchaseOrders: z
-    .array(purchaseOrderBaseSchema)
+    .array(
+      purchaseOrderBaseSchema.extend({
+        paymentTerms: z
+          .array(paymentTermInputSchema)
+          .min(1, 'Setiap PO hasil split wajib memiliki minimal satu termin.')
+          .max(20, 'Maksimal 20 termin pembayaran dalam satu PO.'),
+      }),
+    )
     .min(1, 'Split PO minimal berisi satu PO.')
     .max(20, 'Split PO maksimal 20 PO dalam satu pengiriman.'),
+}).superRefine((value, ctx) => {
+  value.purchaseOrders.forEach((order, i) =>
+    assertTermKindUniqueness(order.paymentTerms, ctx, ['purchaseOrders', i, 'paymentTerms']),
+  );
 });
 
 export type SplitPurchaseOrderInput = z.infer<typeof splitPurchaseOrderSchema>;
@@ -133,12 +174,35 @@ export const deleteBudgetItemSchema = z.object({
 // Termin Pembayaran PO Fleksibel (`PoPaymentTerm`)
 // ---------------------------------------------------------------------------
 
-export const replacePoPaymentTermsSchema = z.object({
-  terms: z
-    .array(paymentTermInputSchema)
-    .min(1, 'PO wajib memiliki minimal satu termin rencana bayar.')
-    .max(20, 'Maksimal 20 termin pembayaran dalam satu PO.'),
-});
+export const replacePoPaymentTermsSchema = z
+  .object({
+    terms: z
+      .array(paymentTermInputSchema)
+      .min(1, 'PO wajib memiliki minimal satu termin rencana bayar.')
+      .max(20, 'Maksimal 20 termin pembayaran dalam satu PO.'),
+  })
+  .superRefine((value, ctx) => assertTermKindUniqueness(value.terms, ctx, ['terms']));
+
+/**
+ * Update PO + seluruh termin secara atomik (satu transaksi).
+ * Nilai PO boleh berubah karena termin ikut divalidasi ulang terhadap nilai baru.
+ */
+export const purchaseOrderWithTermsSchema = z
+  .object({
+    poNumber: optionalText(100, 'Nomor PO').nullish(),
+    isForecast: z.boolean().optional(),
+    brand: optionalText(150, 'Merk').nullish(),
+    supplierName: optionalText(150, 'Supplier').nullish(),
+    poValue: moneyString('Nilai PO'),
+    mosTargetDate: isoDateString.nullish(),
+    paymentTerms: z
+      .array(paymentTermInputSchema)
+      .min(1, 'PO wajib memiliki minimal satu termin rencana bayar.')
+      .max(20, 'Maksimal 20 termin pembayaran dalam satu PO.'),
+  })
+  .superRefine((value, ctx) => assertTermKindUniqueness(value.paymentTerms, ctx, ['paymentTerms']));
+
+export type PurchaseOrderWithTermsInput = z.infer<typeof purchaseOrderWithTermsSchema>;
 
 export type ReplacePoPaymentTermsInput = z.infer<typeof replacePoPaymentTermsSchema>;
 

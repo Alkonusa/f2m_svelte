@@ -19,7 +19,7 @@ export async function login(input: LoginInput, cookies: Cookies): Promise<{ user
   const username = normalizeUsername(input.username);
   const user = await db.user.findUnique({
     where: { username },
-    select: { id: true, username: true, email: true, name: true, role: true, isActive: true, passwordHash: true },
+    select: { id: true, username: true, email: true, name: true, role: true, isActive: true, passwordHash: true, tokenVersion: true },
   });
   if (!user) {
     await verifyPassword(input.password, DUMMY_PASSWORD_HASH);
@@ -28,7 +28,7 @@ export async function login(input: LoginInput, cookies: Cookies): Promise<{ user
   const valid = await verifyPassword(input.password, user.passwordHash);
   if (!valid) throw new UnauthorizedError(GENERIC_LOGIN_ERROR);
   if (!user.isActive) throw new UnauthorizedError('Akun Anda tidak aktif. Hubungi administrator.');
-  const { expiresAt } = setSessionCookie(cookies, { id: user.id, role: user.role });
+  const { expiresAt } = setSessionCookie(cookies, { id: user.id, role: user.role, tokenVersion: user.tokenVersion });
   return { user: { id: user.id, username: user.username, email: user.email, name: user.name, role: user.role }, expiresAt };
 }
 

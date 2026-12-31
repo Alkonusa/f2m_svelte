@@ -3,9 +3,13 @@ import Decimal from 'decimal.js';
 
 import {
   buildReconciledPaymentTerms,
+  canonicalTermLabel,
   formatDateOnly,
   resolvePaymentTerms,
+  termKindFromLabel,
+  validateTermBalance,
   type PaymentTermCalcInput,
+  type PoTermKind,
   type ResolvedPaymentTerm,
 } from '../../core/engine';
 import { db, withTransaction } from '../db';
@@ -23,8 +27,10 @@ import {
 import { formatDatabaseDate, toDatabaseDate } from '../validation/dates';
 import {
   paymentTermActionSchema,
+  purchaseOrderWithTermsSchema,
   replacePoPaymentTermsSchema,
   type PaymentTermActionInput,
+  type PurchaseOrderWithTermsInput,
   type ReplacePoPaymentTermsInput,
 } from '../validation';
 import {
@@ -36,6 +42,10 @@ import {
 export interface PaymentTermDTO {
   id: string;
   label: string;
+  /** Jenis termin (DP/PELUNASAN/TERMIN/LAINNYA), diturunkan dari label kanonik. */
+  termKind: PoTermKind;
+  /** True bila termin LUNAS pada periode tertutup: tidak boleh diubah/dihapus. */
+  locked: boolean;
   sortOrder: number;
   percentage: string | null;
   amount: string;
@@ -64,10 +74,12 @@ interface PaymentTermRecord {
 }
 
 /** Mapping record `PoPaymentTerm` → DTO JSON-safe (nominal & tanggal string). */
-export function mapPaymentTermDto(term: PaymentTermRecord): PaymentTermDTO {
+export function mapPaymentTermDto(term: PaymentTermRecord, locked = false): PaymentTermDTO {
   return {
     id: term.id,
     label: term.label,
+    termKind: termKindFromLabel(term.label),
+    locked,
     sortOrder: term.sortOrder,
     percentage:
       term.percentage === null ? null : decimalToPercentString(term.percentage),
@@ -80,6 +92,26 @@ export function mapPaymentTermDto(term: PaymentTermRecord): PaymentTermDTO {
     paidDate: formatDatabaseDate(term.paidDate),
     notes: term.notes,
   };
+}
+
+/**
+ * Normalisasi label termin dari `termKind`:
+ * DP → "DP", PELUNASAN → "Pelunasan", TERMIN → "Termin N" (urut kemunculan),
+ * LAINNYA → label bebas apa adanya. Termin lama yang labelnya tidak berubah
+ * dipertahankan persis (mencegah konflik semu pada termin terkunci).
+ */
+export function canonicalizeTermLabels<
+  T extends { id?: string | null; label: string; termKind?: PoTermKind | null },
+>(terms: readonly T[], existingLabelById?: ReadonlyMap<string, string>): T[] {
+  let terminSeq = 0;
+  return terms.map((term) => {
+    const kind = term.termKind ?? termKindFromLabel(term.label);
+    if (kind === 'TERMIN') terminSeq += 1;
+    const existingLabel = term.id ? existingLabelById?.get(term.id) : undefined;
+    if (existingLabel !== undefined && existingLabel === term.label) return term;
+    const label = canonicalTermLabel(kind, terminSeq, term.label);
+    return label && label !== term.label ? { ...term, label } : term;
+  });
 }
 
 const WIB_DATE_FORMATTER = new Intl.DateTimeFormat('en-CA', {
@@ -280,24 +312,20 @@ export async function replacePoPaymentTerms(
     }
   }
 
-  const usesPercentage = parsed.terms.length > 0 &&
-    parsed.terms.every((term) => term.percentage !== undefined && term.percentage !== null);
-
-  if (usesPercentage) {
-    const totalPercentage = parsed.terms.reduce(
-      (sum, term) => sum.plus(new Decimal(term.percentage as string)),
-      new Decimal(0),
-    );
-
-    if (totalPercentage.minus(100).abs().gt(new Decimal('0.0001'))) {
-      throw new ValidationError(
-        `Total persentase termin harus tepat 100% (saat ini ${totalPercentage.toFixed(4)}%).`,
-      );
-    }
+  try {
+    validateTermBalance(po.poValue.toString(), parsed.terms);
+  } catch (error) {
+    if (error instanceof RangeError) throw new ValidationError(`Termin pembayaran tidak valid: ${error.message}`);
+    throw error;
   }
 
+  const canonicalTerms = canonicalizeTermLabels(
+    parsed.terms,
+    new Map(po.paymentTerms.map((term) => [term.id, term.label])),
+  );
+
   // Gabungkan state pembayaran milik termin lama (id yang sama) sebelum rekonsiliasi.
-  const mergedInputs: PaymentTermCalcInput[] = parsed.terms.map((term, index) => {
+  const mergedInputs: PaymentTermCalcInput[] = canonicalTerms.map((term, index) => {
     const existing = term.id ? existingById.get(term.id) : undefined;
     const state = normalizeTermState({
       ...term,
@@ -460,7 +488,178 @@ export async function replacePoPaymentTerms(
     });
   });
 
-  return saved.map(mapPaymentTermDto);
+  return saved.map((term) => mapPaymentTermDto(term));
+}
+
+/**
+ * Update PO + seluruh termin secara ATOMIK dalam satu transaksi (ADMIN/PURCHASING).
+ * Menggantikan alur lama PATCH PO lalu PUT termin: bila validasi termin gagal,
+ * perubahan PO ikut dibatalkan. Termin terkunci (LUNAS periode tertutup) wajib
+ * tetap ada dan tidak berubah; state pembayaran termin lama dipertahankan.
+ */
+export async function updatePurchaseOrderWithTerms(
+  userId: string,
+  projectId: string,
+  purchaseOrderItemId: string,
+  input: unknown,
+): Promise<{ purchaseOrderItemId: string; paymentTerms: PaymentTermDTO[] }> {
+  const access = await authorizeProjectAccess(userId, projectId, ['ADMIN', 'PURCHASING'], { mode: 'write' });
+  const parsed: PurchaseOrderWithTermsInput = purchaseOrderWithTermsSchema.parse(input);
+
+  assertFieldPermissions(
+    access.effectiveRole,
+    'PurchaseOrderItem',
+    pickDefined({
+      poNumber: parsed.poNumber, isForecast: parsed.isForecast, brand: parsed.brand,
+      supplierName: parsed.supplierName, poValue: parsed.poValue, mosTargetDate: parsed.mosTargetDate,
+    }),
+    'UPDATE',
+  );
+
+  const po = await db.purchaseOrderItem.findFirst({
+    where: { id: purchaseOrderItemId, budgetItem: { projectId } },
+    include: { paymentTerms: { orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }] } },
+  });
+  if (!po) throw new NotFoundError('Item PO tidak ditemukan pada proyek ini.');
+
+  const closedPeriodKeys = await getClosedPeriodKeys(projectId);
+  const existingById = new Map(po.paymentTerms.map((term) => [term.id, term]));
+  const payloadIds = new Set(parsed.paymentTerms.map((t) => t.id).filter((id): id is string => id !== undefined));
+  for (const id of payloadIds) {
+    if (!existingById.has(id)) throw new ValidationError('Terdapat ID termin yang bukan milik PO ini.');
+  }
+  const lockedExisting = po.paymentTerms.filter((term) => isPaymentTermLocked(term, closedPeriodKeys));
+  for (const locked of lockedExisting) {
+    if (!payloadIds.has(locked.id)) throw new ConflictError(LOCKED_PERIOD_MESSAGE, { termId: locked.id });
+  }
+
+  for (const term of parsed.paymentTerms) {
+    assertFieldPermissions(
+      access.effectiveRole, 'PoPaymentTerm',
+      pickDefined({
+        label: term.label, sortOrder: term.sortOrder, percentage: term.percentage,
+        amount: term.amount, plannedDate: term.plannedDate, paymentMethod: term.paymentMethod, notes: term.notes,
+      }),
+      term.id ? 'UPDATE' : 'CREATE',
+    );
+  }
+
+  try {
+    validateTermBalance(parsed.poValue, parsed.paymentTerms);
+  } catch (error) {
+    if (error instanceof RangeError) throw new ValidationError(`Termin pembayaran tidak valid: ${error.message}`);
+    throw error;
+  }
+
+  const canonicalTerms = canonicalizeTermLabels(parsed.paymentTerms, new Map(po.paymentTerms.map((t) => [t.id, t.label])));
+
+  const mergedInputs: PaymentTermCalcInput[] = canonicalTerms.map((term, index) => {
+    const existing = term.id ? existingById.get(term.id) : undefined;
+    const state = normalizeTermState({
+      ...term,
+      status: existing?.status ?? 'BELUM_BAYAR',
+      giroNumber: existing?.giroNumber ?? null,
+      giroDueDate: formatDatabaseDate(existing?.giroDueDate ?? null),
+      paidDate: formatDatabaseDate(existing?.paidDate ?? null),
+    });
+    const plannedDate = term.plannedDate ?? formatDatabaseDate(existing?.plannedDate ?? null);
+    if (state.status === 'BELUM_BAYAR' && !plannedDate) {
+      throw new ValidationError(`Tanggal rencana bayar termin "${term.label}" wajib diisi.`);
+    }
+    return {
+      id: term.id ?? null,
+      label: term.label,
+      percentage: term.percentage ?? null,
+      amount: term.amount ?? null,
+      plannedDate,
+      paymentMethod: term.paymentMethod ?? existing?.paymentMethod ?? 'TRANSFER',
+      status: state.status,
+      giroNumber: state.giroNumber,
+      giroDueDate: state.giroDueDate,
+      paidDate: state.paidDate,
+      notes: term.notes ?? null,
+      sortOrder: term.sortOrder ?? existing?.sortOrder ?? index,
+    };
+  });
+
+  let resolvedTerms: ResolvedPaymentTerm[];
+  try {
+    resolvedTerms = buildReconciledPaymentTerms(parsed.poValue, mergedInputs);
+  } catch (error) {
+    if (error instanceof RangeError) throw new ValidationError(`Termin pembayaran tidak valid: ${error.message}`);
+    throw error;
+  }
+
+  for (const locked of lockedExisting) {
+    const next = resolvedTerms.find((term) => term.id === locked.id);
+    const sameAmount = next?.amount.eq(new Decimal(locked.amount.toString())) ?? false;
+    const sameDate = (next?.plannedDate === null || next?.plannedDate === undefined ? null : toDatabaseDate(next.plannedDate)?.getTime()) === locked.plannedDate?.getTime();
+    if (!next || !sameAmount || next.label !== locked.label || !sameDate || next.paymentMethod !== locked.paymentMethod) {
+      throw new ConflictError(LOCKED_PERIOD_MESSAGE, { termId: locked.id, locked: true });
+    }
+  }
+
+  const saved = await withTransaction(async (tx) => {
+    await tx.purchaseOrderItem.update({
+      where: { id: purchaseOrderItemId },
+      data: {
+        poNumber: parsed.poNumber === undefined ? po.poNumber : parsed.poNumber,
+        isForecast: parsed.isForecast ?? po.isForecast,
+        brand: parsed.brand === undefined ? po.brand : parsed.brand,
+        supplierName: parsed.supplierName === undefined ? po.supplierName : parsed.supplierName,
+        poValue: parsed.poValue,
+        mosTargetDate: parsed.mosTargetDate === undefined ? po.mosTargetDate : toDatabaseDate(parsed.mosTargetDate),
+      },
+    });
+
+    const keepIds = new Set(resolvedTerms.map((t) => t.id).filter((id): id is string => id !== null));
+    const removeIds = po.paymentTerms.map((t) => t.id).filter((id) => !keepIds.has(id));
+    if (removeIds.length > 0) await tx.poPaymentTerm.deleteMany({ where: { id: { in: removeIds } } });
+
+    for (const term of resolvedTerms) {
+      const data = {
+        label: term.label,
+        sortOrder: term.sortOrder,
+        percentage: term.percentage === null ? null : term.percentage.toFixed(4),
+        amount: term.amount.toFixed(2),
+        plannedDate: term.plannedDate === null ? null : toDatabaseDate(term.plannedDate),
+        paymentMethod: term.paymentMethod,
+        status: term.status,
+        giroNumber: term.giroNumber,
+        giroDueDate: term.giroDueDate === null ? null : toDatabaseDate(term.giroDueDate),
+        paidDate: term.paidDate === null ? null : toDatabaseDate(term.paidDate),
+        notes: term.notes,
+      };
+      if (term.id) await tx.poPaymentTerm.update({ where: { id: term.id }, data });
+      else await tx.poPaymentTerm.create({ data: { ...data, purchaseOrderItemId } });
+    }
+
+    await logActivity(
+      {
+        userId,
+        action: 'UPDATE',
+        entityName: 'PoPaymentTerm',
+        entityId: purchaseOrderItemId,
+        oldValue: { purchaseOrderItemId, poValue: decimalToMoneyString(po.poValue) },
+        newValue: {
+          purchaseOrderItemId,
+          poValue: decimalToMoneyString(new Decimal(parsed.poValue)),
+          terms: resolvedTerms.map((t) => ({ label: t.label, amount: t.amount.toFixed(2), status: t.status })),
+        },
+      },
+      tx,
+    );
+
+    return tx.poPaymentTerm.findMany({
+      where: { purchaseOrderItemId },
+      orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
+    });
+  });
+
+  return {
+    purchaseOrderItemId,
+    paymentTerms: saved.map((term) => mapPaymentTermDto(term, isPaymentTermLocked(term, closedPeriodKeys))),
+  };
 }
 
 /**
@@ -703,7 +902,8 @@ export async function listPurchaseOrderPaymentTerms(
     orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
   });
 
-  return terms.map(mapPaymentTermDto);
+  const closedPeriodKeys = await getClosedPeriodKeys(projectId);
+  return terms.map((term) => mapPaymentTermDto(term, isPaymentTermLocked(term, closedPeriodKeys)));
 }
 
 /** Validasi cepat bentuk input termin (dipakai test/route). */

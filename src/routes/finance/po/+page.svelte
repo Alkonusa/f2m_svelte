@@ -14,23 +14,24 @@
   import { formatCurrency, formatDate } from '$lib/format';
   import { apiRequest, errorMessage } from '$lib/api';
   import { toast } from '$lib/components/ui/toast.svelte';
-  import ClipboardListIcon from '@lucide/svelte/icons/clipboard-list';
-  import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
-  import LandmarkIcon from '@lucide/svelte/icons/landmark';
-  import HandCoinsIcon from '@lucide/svelte/icons/hand-coins';
-  import TriangleAlertIcon from '@lucide/svelte/icons/triangle-alert';
+  import { ClipboardList as ClipboardListIcon } from '@lucide/svelte';
+  import { CircleCheck as CircleCheckIcon } from '@lucide/svelte';
+  import { Landmark as LandmarkIcon } from '@lucide/svelte';
+  import { HandCoins as HandCoinsIcon } from '@lucide/svelte';
+  import { TriangleAlert as TriangleAlertIcon } from '@lucide/svelte';
   import { FINANCE_PO_STATUS_LABELS, PO_PAYMENT_TERM_STATUS_LABELS, PO_PAYMENT_METHOD_LABELS, FINANCE_PO_VIEW_LABELS } from '$lib/roles';
   const FINANCE_PO_FILTER_STATUSES = ['FORECAST','LUNAS','SEBAGIAN','BELUM_DIBAYAR','BELUM_BAYAR','GIRO_BEREDAR','JATUH_TEMPO','OVERDUE'] as const;
   const FINANCE_PO_METHOD_FILTERS = ['TRANSFER','GIRO','CASH'] as const;
 
   let { data } = $props();
-  const dataset = data.data as Record<string, any>;
-  const view = dataset.view ?? 'termin';
-  const rows = dataset.rows ?? [];
-  const terms = dataset.terms ?? [];
-  const kpis = dataset.kpis ?? {};
-  const filters = dataset.filters ?? { projects: [], vendors: [], statuses: [], methods: [], views: [] };
-  const today = dataset.today ?? new Date().toISOString().slice(0, 10);
+  let override = $state<Record<string, any> | null>(null);
+  const dataset = $derived(override ?? (data.data as Record<string, any>));
+  const view = $derived(dataset.view ?? 'termin');
+  const rows = $derived(dataset.rows ?? []);
+  const terms = $derived(dataset.terms ?? []);
+  const kpis = $derived(dataset.kpis ?? {});
+  const filters = $derived(dataset.filters ?? { projects: [], vendors: [], statuses: [], methods: [], views: [] });
+  const today = $derived(dataset.today ?? new Date().toISOString().slice(0, 10));
 
   // filter state
   let filter = $state({
@@ -49,8 +50,7 @@
     const params = new URLSearchParams();
     Object.entries(filter).forEach(([k, v]) => { if (v !== '' && v !== undefined && v !== null) params.set(k, String(v)); });
     try {
-      const res = await apiRequest<typeof dataset>(`/api/finance/po?${params}`);
-      Object.assign(dataset, res);
+      override = await apiRequest<Record<string, any>>(`/api/finance/po?${params}`);
     } catch (err) { errorMsg = 'Gagal memuat daftar PO. ' + errorMessage(err); toast.error(errorMsg); }
     finally { loading = false; }
   }

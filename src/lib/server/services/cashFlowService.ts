@@ -969,6 +969,10 @@ async function saveProgressRows(
     const unchanged =
       incoming !== undefined &&
       new Decimal(incoming.cumulativeProgress).eq(existing.cumulativeProgress);
+    // Update parsial (replaceMissing != true) tidak menyentuh baris yang tidak
+    // dikirim, jadi baris periode tertutup yang absen dari payload tetap aman.
+    // Hanya perubahan nilai, atau penghapusan via replaceMissing, yang ditolak.
+    const touchesClosedRow = incoming !== undefined ? !unchanged : parsed.replaceMissing === true;
 
     if (
       isPeriodClosed(
@@ -976,7 +980,7 @@ async function saveProgressRows(
         existing.periodMonth,
         closedPeriodKeys,
       ) &&
-      !unchanged
+      touchesClosedRow
     ) {
       throw new ConflictError(CLOSED_PROGRESS_MESSAGE, {
         contractId: parsed.contractId,

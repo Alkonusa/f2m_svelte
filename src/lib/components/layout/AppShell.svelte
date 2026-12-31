@@ -17,19 +17,19 @@
   import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '$lib/components/ui/shadcn/tooltip';
   import { formatCurrency, formatDate } from '$lib/format';
   import type { AuthUser } from '$lib/server/auth/authenticate';
-  import MenuIcon from '@lucide/svelte/icons/menu';
-  import BellIcon from '@lucide/svelte/icons/bell';
-  import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
-  import ChevronsLeftIcon from '@lucide/svelte/icons/chevrons-left';
-  import ChevronsRightIcon from '@lucide/svelte/icons/chevrons-right';
-  import KeyRoundIcon from '@lucide/svelte/icons/key-round';
-  import LogOutIcon from '@lucide/svelte/icons/log-out';
-  import LayoutDashboardIcon from '@lucide/svelte/icons/layout-dashboard';
-  import FolderKanbanIcon from '@lucide/svelte/icons/folder-kanban';
-  import UsersIcon from '@lucide/svelte/icons/users';
-  import ScrollTextIcon from '@lucide/svelte/icons/scroll-text';
-  import ReceiptTextIcon from '@lucide/svelte/icons/receipt-text';
-  import ShoppingCartIcon from '@lucide/svelte/icons/shopping-cart';
+  import { Menu as MenuIcon } from '@lucide/svelte';
+  import { Bell as BellIcon } from '@lucide/svelte';
+  import { ChevronDown as ChevronDownIcon } from '@lucide/svelte';
+  import { ChevronsLeft as ChevronsLeftIcon } from '@lucide/svelte';
+  import { ChevronsRight as ChevronsRightIcon } from '@lucide/svelte';
+  import { KeyRound as KeyRoundIcon } from '@lucide/svelte';
+  import { LogOut as LogOutIcon } from '@lucide/svelte';
+  import { LayoutDashboard as LayoutDashboardIcon } from '@lucide/svelte';
+  import { FolderKanban as FolderKanbanIcon } from '@lucide/svelte';
+  import { Users as UsersIcon } from '@lucide/svelte';
+  import { ScrollText as ScrollTextIcon } from '@lucide/svelte';
+  import { ReceiptText as ReceiptTextIcon } from '@lucide/svelte';
+  import { ShoppingCart as ShoppingCartIcon } from '@lucide/svelte';
   import { cn } from '$lib/cn';
 
   interface Notif { id: string; title: string; message: string; projectId: string; projectName: string; kind: string; poNumber: string | null; termLabel: string | null; invoiceNumber: string | null; daysOverdue: number; dueDate: string; amount: string; isRead: boolean; billingId: string | null; recipientName: string; }

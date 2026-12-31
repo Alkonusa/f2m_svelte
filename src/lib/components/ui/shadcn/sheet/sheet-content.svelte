@@ -20,7 +20,7 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { Dialog as SheetPrimitive } from "bits-ui";
-	import XIcon from "@lucide/svelte/icons/x";
+	import { X as XIcon } from '@lucide/svelte';
 	import { cn } from "$lib/cn";
 	import SheetOverlay from "./sheet-overlay.svelte";
 

@@ -307,7 +307,7 @@ export async function updateUser(
             : { username: normalizeUsername(parsed.username) }),
           ...(parsed.role === undefined ? {} : { role: parsed.role }),
           ...(parsed.isActive === undefined ? {} : { isActive: parsed.isActive }),
-          ...(passwordHash === undefined ? {} : { passwordHash }),
+          ...(passwordHash === undefined ? {} : { passwordHash, tokenVersion: { increment: 1 } }),
         },
         select: USER_SELECT,
       });
@@ -387,7 +387,7 @@ export async function resetUserPassword(
   const updated = await withTransaction(async (tx) => {
     const user = await tx.user.update({
       where: { id: target.id },
-      data: { passwordHash },
+      data: { passwordHash, tokenVersion: { increment: 1 } },
       select: USER_SELECT,
     });
 
@@ -463,7 +463,7 @@ export async function changeOwnPassword(
   await withTransaction(async (tx) => {
     await tx.user.update({
       where: { id: user.id },
-      data: { passwordHash },
+      data: { passwordHash, tokenVersion: { increment: 1 } },
     });
 
     await logActivity(
@@ -482,6 +482,68 @@ export async function changeOwnPassword(
       tx,
     );
   });
+}
+
+/**
+ * Hapus pengguna = soft-delete (nonaktifkan + cabut sesi). Data historis & audit
+ * tetap terjaga. Admin aktif terakhir tidak boleh dihapus/dinonaktifkan.
+ */
+export async function deleteUser(actorId: string, targetUserId: string): Promise<AdminUserDTO> {
+  const actor = await authorizeGlobalAccess(actorId, ['ADMIN']);
+  const targetId = idString.parse(targetUserId);
+  assertFieldPermissions(actor.role, 'User', { isActive: false }, 'UPDATE');
+
+  const target = await db.user.findUnique({
+    where: { id: targetId },
+    select: {
+      ...USER_SELECT,
+      memberships: {
+        select: {
+          projectRole: true,
+          project: { select: { id: true, code: true, name: true } },
+        },
+      },
+    },
+  });
+  if (!target) throw new NotFoundError('Pengguna tidak ditemukan.');
+
+  if (target.role === 'ADMIN' && target.isActive) {
+    const activeAdminCount = await db.user.count({ where: { role: 'ADMIN', isActive: true } });
+    const decision = evaluateAdminTransition({
+      isSelf: actorId === target.id,
+      activeAdminCount,
+      nextRole: target.role,
+      nextActive: false,
+    });
+    if (!decision.allowed) {
+      throw new ConflictError(
+        decision.message ?? 'Pengguna ini adalah satu-satunya ADMIN aktif.',
+        { reason: decision.reason },
+      );
+    }
+  }
+
+  const updated = await withTransaction(async (tx) => {
+    const user = await tx.user.update({
+      where: { id: target.id },
+      data: { isActive: false, tokenVersion: { increment: 1 } },
+      select: USER_SELECT,
+    });
+    await logActivity(
+      {
+        userId: actorId,
+        action: 'DELETE',
+        entityName: 'User',
+        entityId: user.id,
+        oldValue: { username: target.username, role: target.role, isActive: target.isActive },
+        newValue: { username: user.username, role: user.role, isActive: user.isActive, softDelete: true },
+      },
+      tx,
+    );
+    return user;
+  });
+
+  return toAdminUserDto(updated, target.memberships, actorId);
 }
 
 /** Ringkasan jumlah pengguna untuk dashboard admin (opsional, dipakai UI). */
